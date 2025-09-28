@@ -1,0 +1,62 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--#region Label-->
+
+    <Style x:Key="DefaultLabel" TargetType="Label">
+        <Setter Property="Margin" Value="0"/>
+        <Setter Property="Padding" Value="0"/>
+    </Style>
+
+    <Style x:Key="DescLabel" TargetType="Label" BasedOn="{StaticResource DefaultLabel}">
+        <Setter Property="FontStyle" Value="Italic"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+
+    <!--#endregion-->
+
+    <!--#region TextBox-->
+    
+    <Style x:Key="DefaultTextBox" TargetType="TextBox">
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="VerticalScrollBarVisibility" Value="Visible" />
+    </Style>
+
+    <!--#endregion-->
+
+    <!--#region ListBox-->
+
+    <Style x:Key="DefaultListBox" TargetType="ListBox">
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="Padding" Value="0"/>
+    </Style>
+
+    <Style x:Key="DefaultListBoxItem" TargetType="ListBoxItem">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="Margin" Value="0"/>
+        <Setter Property="Padding" Value="0"/>
+    </Style>
+
+    <!--#endregion-->
+
+    <!--#region Button-->
+
+    <Style x:Key="DefaultImageButton" TargetType="Button">
+        <Setter Property="Background" Value="#00000000" />
+        <Setter Property="BorderBrush" Value="#00000000" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <Style x:Key="DefaultTextButton" TargetType="Button">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="MinWidth" Value="50" />
+        <Setter Property="Padding" Value="5,2,5,2" />
+    </Style>
+
+    <!--#endregion-->
+
+</ResourceDictionary>

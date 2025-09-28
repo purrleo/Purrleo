@@ -1,0 +1,441 @@
+﻿<div id="view">
+	<link rel="stylesheet" href="{Item!Environment.Domain}/get-resource?file=layout%2Fmy-profile.{Item!Environment.ClientType}&type=css&version={Item!Environment.Version}" />
+	<div id="viewContainer" class="viewContainer">
+		<div class="section form-container" style="padding-top: 10rem;">
+			<div class="fade-in from-top-01 section-content">
+				<div style="align-items: center; display: flex; flex-direction: row; margin-bottom: 2rem">
+					<h2 class="element-01-color">{Item!Localization.MyProfileHeader}</h2>
+					<img id="logoutButton" class="logout-button" style="margin-left: 2rem;" onmousedown="logoutProfile();"
+						 src="{Item!Environment.Domain}/get-resource?file=ui%2F{Item!Environment.Theme}%2Flogout&type=png&version={Item!Environment.Version}" />
+				</div>
+				<div class="fade-in from-right-04" style="margin-bottom: 4rem; width: 100%">
+					<div style="align-items: center; display: flex; flex-direction: row; margin-bottom: 1rem">
+						<p class="font-size-05 element-01-color" style="font-family: var(--font-02-medium)">{Item!Localization.ChangeProfileEmail_Header}</p>
+						<img id="changeProfileEmail_resetButton" class="reset-button" style="margin-left: 1rem;" onmousedown="window.View.ChangeProfileEmail.reset();"
+							 src="{Item!Environment.Domain}/get-resource?file=ui%2F{Item!Environment.Theme}%2Freset&type=png&version={Item!Environment.Version}" />
+					</div>
+					<div class="form-field-container">
+						<div class="form-field">
+							<input id="changeProfileEmail_emailFormField" oninput="window.View.ChangeProfileEmail.edited();"
+								   placeholder="{Item!Localization.ChangeProfileEmail_EmailPlaceholder}" type="text" />
+							<p id="changeProfileEmail_emailError" class="form-message error"></p>
+						</div>
+					</div>
+					<div style="align-items: center; display: flex; flex-wrap: wrap; justify-content: start">
+						<button id="changeProfileEmail_submitButton" class="form-button" onmousedown="window.View.ChangeProfileEmail.submit()">{Item!Localization.ChangeProfileEmail_SubmitLabel}</button>
+					</div>
+					<p id="changeProfileEmail_formError" class="form-message error" style="margin-top: 1rem" />
+					<p id="changeProfileEmail_formMessage" class="form-message" style="margin-top: 1rem" />
+				</div>
+				<div class="fade-in from-right-03" style="margin-bottom: 4rem; width: 100% ">
+					<p class="medium font-size-05 element-01-color" style="font-family: var(--font-02-medium); padding-bottom: 1rem">{Item!Localization.ChangeProfilePassword_Header}</p>
+					<div class="form-field-container">
+						<div class="form-field">
+							<input id="changeProfilePassword_passwordFormField" placeholder="{Item!Localization.ChangeProfilePassword_PasswordPlaceholder}" type="password" />
+							<p id="changeProfilePassword_passwordError" class="form-message error"></p>
+						</div>
+						<div class="form-field">
+							<input id="changeProfilePassword_passwordRepeatFormField" placeholder="{Item!Localization.ChangeProfilePassword_RepeatPasswordPlaceholder}" type="password" />
+							<p id="changeProfilePassword_passwordRepeatError" class="form-message error"></p>
+						</div>
+					</div>
+					<div style="align-items: center; display: flex; flex-wrap: wrap; justify-content: start">
+						<button id="changeProfilePassword_submitButton" class="form-button" onmousedown="window.View.ChangeProfilePassword.submit()">{Item!Localization.ChangeProfilePassword_SubmitLabel}</button>
+					</div>
+					<p id="changeProfilePassword_formError" class="form-message error" style="margin-top: 1rem" />
+					<p id="changeProfilePassword_formMessage" class="form-message" style="margin-top: 1rem" />
+				</div>
+				<div class="fade-in from-right-02" style="margin-bottom: 4rem; width: 100% ">
+					<div style="align-items: center; display: flex; flex-direction: row; margin-bottom: 1rem">
+						<p class="medium font-size-05 element-01-color" style="font-family: var(--font-02-medium)">{Item!Localization.ChangeProfileData_Header}</p>
+						<img id="updateProfileData_resetButton" class="reset-button" style="margin-left: 1rem;" onmousedown="window.View.UpdateProfileData.reset();"
+							 src="{Item!Environment.Domain}/get-resource?file=ui%2F{Item!Environment.Theme}%2Freset&type=png&version={Item!Environment.Version}" />
+					</div>
+					<div class="form-field-container">
+						<div class="form-field">
+							<p id="updateProfileData_firstNameError" class="form-message error"></p>
+							<label>{Item!Localization.UpdateProfileData_FirstNameLabel}</label>
+							<input id="updateProfileData_firstNameFormField" oninput="window.View.UpdateProfileData.edited();"
+								   placeholder="{Item!Localization.UpdateProfileData_FirstNamePlaceholder}" type="text" />
+						</div>
+						<div class="form-field">
+							<p id="updateProfileData_lastNameError" class="form-message error"></p>
+							<label>{Item!Localization.UpdateProfileData_LastNameLabel}</label>
+							<input id="updateProfileData_lastNameFormField" oninput="window.View.UpdateProfileData.edited();"
+								   placeholder="{Item!Localization.UpdateProfileData_LastNamePlaceholder}" type="text" />
+						</div>
+					</div>
+					<div class="form-field" style="margin-bottom: 1rem">
+						<p id="updateProfileData_bornError" class="form-message error"></p>
+						<label>{Item!Localization.UpdateProfileData_BirthDayLabel}</label>
+						<table id="updateProfileData_bornDatePicker">
+							<tr>
+								<td width="33%">
+									<input class="dayInput" placeholder="{Item!Localization.UpdateProfileData_DayPlaceholder}" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2"
+										   oninput="this.value = this.value.replace(/[^0-9]/g, ''); window.View.UpdateProfileData.edited();" />
+								</td>
+								<td width="34%">
+									<div id="updateProfileData_bornMonthPicker" class="monthPicker picker form-picker font-size-03 hoverable"
+										 onmouseover="window.View.UpdateProfileData.BornMonthPicker.open()" onmouseout="window.View.UpdateProfileData.BornMonthPicker.close()">
+										<label class="pickerListLabel">{Item!Localization.UpdateProfileData_MonthPlaceholder}</label>
+										<ul class="pickerList" style="top: 0; transform: translateY(-100%)">
+											<li class="pickerListItem" onmousedown="window.View.UpdateProfileData.BornMonthPicker.set(1); window.View.UpdateProfileData.edited();">{Item!Localization.UpdateProfileData_JanuaryLabel}</li>
+											<li class="pickerListItem" onmousedown="window.View.UpdateProfileData.BornMonthPicker.set(2); window.View.UpdateProfileData.edited();">{Item!Localization.UpdateProfileData_FebruaryLabel}</li>
+											<li class="pickerListItem" onmousedown="window.View.UpdateProfileData.BornMonthPicker.set(3); window.View.UpdateProfileData.edited();">{Item!Localization.UpdateProfileData_MarchLabel}</li>
+											<li class="pickerListItem" onmousedown="window.View.UpdateProfileData.BornMonthPicker.set(4); window.View.UpdateProfileData.edited();">{Item!Localization.UpdateProfileData_AprilLabel}</li>
+											<li class="pickerListItem" onmousedown="window.View.UpdateProfileData.BornMonthPicker.set(5); window.View.UpdateProfileData.edited();">{Item!Localization.UpdateProfileData_MayLabel}</li>
+											<li class="pickerListItem" onmousedown="window.View.UpdateProfileData.BornMonthPicker.set(6); window.View.UpdateProfileData.edited();">{Item!Localization.UpdateProfileData_JuneLabel}</li>
+											<li class="pickerListItem" onmousedown="window.View.UpdateProfileData.BornMonthPicker.set(7); window.View.UpdateProfileData.edited();">{Item!Localization.UpdateProfileData_JulyLabel}</li>
+											<li class="pickerListItem" onmousedown="window.View.UpdateProfileData.BornMonthPicker.set(8); window.View.UpdateProfileData.edited();">{Item!Localization.UpdateProfileData_AugustLabel}</li>
+											<li class="pickerListItem" onmousedown="window.View.UpdateProfileData.BornMonthPicker.set(9); window.View.UpdateProfileData.edited();">{Item!Localization.UpdateProfileData_SeptemberLabel}</li>
+											<li class="pickerListItem" onmousedown="window.View.UpdateProfileData.BornMonthPicker.set(10); window.View.UpdateProfileData.edited();">{Item!Localization.UpdateProfileData_OctoberLabel}</li>
+											<li class="pickerListItem" onmousedown="window.View.UpdateProfileData.BornMonthPicker.set(11); window.View.UpdateProfileData.edited();">{Item!Localization.UpdateProfileData_NovemberLabel}</li>
+											<li class="pickerListItem" onmousedown="window.View.UpdateProfileData.BornMonthPicker.set(12); window.View.UpdateProfileData.edited();">{Item!Localization.UpdateProfileData_DecemberLabel}</li>
+										</ul>
+										<p class="pickerValue"></p>
+									</div>
+								</td>
+								<td width="33%">
+									<input class="yearInput" placeholder="{Item!Localization.UpdateProfileData_YearPlaceholder}" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4"
+										   oninput="this.value = this.value.replace(/[^0-9]/g, ''); window.View.UpdateProfileData.edited();" />
+								</td>
+							</tr>
+						</table>
+					</div>
+					<div style="margin: 1rem 0">
+						<p id="updateProfileData_languageError" class="form-message error"></p>
+						<div id="updateProfileData_languagePicker" class="picker font-size-03" onmouseover="window.View.UpdateProfileData.LanguagePicker.open()" onmouseout="window.View.UpdateProfileData.LanguagePicker.close()">
+							<img class="pickerIcon" style="height: 2.4rem" src="{Item!Environment.Domain}/get-resource?file=ui%2F{Item!Environment.Theme}%2Flanguage&type=png&version={Item!Environment.Version}" />
+							<label class="pickerListLabel hoverable"></label>
+							<ul class="pickerList" style="top: 0; transform: translateY(-100%)">
+								<li class="pickerListItem" onmousedown="window.View.UpdateProfileData.LanguagePicker.set('ENG'); window.View.UpdateProfileData.edited();">{Item!Localization.UpdateProfileData_EnglishLabel}</li>
+								<li class="pickerListItem" onmousedown="window.View.UpdateProfileData.LanguagePicker.set('GER'); window.View.UpdateProfileData.edited();">{Item!Localization.UpdateProfileData_GermanLabel}</li>
+							</ul>
+							<p class="pickerValue"></p>
+						</div>
+					</div>
+					<div style="align-items: center; display: flex; flex-wrap: wrap; justify-content: start">
+						<button id="updateProfileData_submitButton" class="form-button" onmousedown="window.View.UpdateProfileData.submit()">{Item!Localization.UpdateProfileData_SubmitLabel}</button>
+					</div>
+					<p id="updateProfileData_formError" class="form-message error" style="margin-top: 1rem" />
+					<p id="updateProfileData_formMessage" class="form-message" style="margin-top: 1rem" />
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<script id="layout-view-script">
+	window.View.ChangeProfileEmail = {
+		init(email) {
+			this.Email = email;
+			this.EmailFormField = window.document.getElementById('changeProfileEmail_emailFormField');
+			this.ResetButton = window.document.getElementById('changeProfileEmail_resetButton');
+			this.reset();
+		},
+		reset() {
+			this.EmailFormField.value = this.Email;
+			if (this.ResetButton.classList.contains('active')) {
+				this.ResetButton.classList.remove('active');
+			}
+		},
+		edited() {
+			const email = this.EmailFormField.value;
+			if (email != this.Email) {
+				if (!this.ResetButton.classList.contains('active')) {
+					this.ResetButton.classList.add('active');
+				}
+			}
+			else {
+				if (this.ResetButton.classList.contains('active')) {
+					this.ResetButton.classList.remove('active');
+				}
+			}
+		},
+		async submit() {
+			if (!window.Environment.startFetching()) return;
+			window.View.Form.startSubmitting();
+			let inputValid = true;
+			const email = this.EmailFormField.value;
+			if (!email) {
+				window.Form.enableMessage('changeProfileEmail_emailError', "{Item!Localization.ChangeProfileEmail_EnterEmailMessage}");
+				inputValid = false;
+			}
+			if (!inputValid) {
+				window.View.Form.stopSubmitting();
+				window.Environment.stopFetching();
+				return;
+			}
+			try {
+				const data = {
+					PFAVALUEC: email
+				};
+				const response = await fetch(`${window.Environment.Domain}/profile/change-profile-email`, {
+					method: 'POST',
+					headers: {
+						'Content-Type': 'application/json',
+					},
+					body: JSON.stringify(data)
+				});
+				if (response.ok) {
+					const result = await response.json();
+					if (result.STATE === 'OK') {
+						this.Email = email;
+						window.Form.enableMessage('changeProfileEmail_formMessage', "{Item!Localization.ChangeProfileEmail_SuccessMessage}");
+					}
+					else {
+						window.Form.enableMessage('changeProfileEmail_formError', "{Item!Localization.ChangeProfileEmail_FailedMessage}");
+					}
+				}
+				else {
+					window.Form.enableMessage('changeProfileEmail_formError', "{Item!Localization.ChangeProfileEmail_FailedMessage}");
+				}
+			}
+			catch (error) {
+				console.log(error);
+				window.Form.enableMessage('changeProfileEmail_formError', "{Item!Localization.ChangeProfileEmail_FailedMessage}");
+			}
+			finally {
+				window.View.Form.stopSubmitting();
+				window.Environment.stopFetching();
+				this.edited();
+			}
+		}
+	};
+	window.View.ChangeProfilePassword = {
+		init() {
+			this.PasswordFormField = window.document.getElementById('changeProfilePassword_passwordFormField');
+			this.PasswordRepeatFormField = window.document.getElementById('changeProfilePassword_passwordRepeatFormField');
+		},
+		async submit() {
+			if (!window.Environment.startFetching()) return;
+			window.View.Form.startSubmitting();
+			let inputValid = true;
+			const password = this.PasswordFormField.value;
+			const passwordRepeat = this.PasswordRepeatFormField.value;
+			if (!password) {
+				window.Form.enableMessage('changeProfilePassword_passwordError', "{Item!Localization.ChangeProfilePassword_EmptyPasswordMessage}");
+				inputValid = false;
+			}
+			else if (!window.Form.validatePassword(password)) {
+				window.Form.enableMessage('changeProfilePassword_passwordError', "{Item!Localization.ChangeProfilePassword_InvalidPasswordMessage}");
+				inputValid = false;
+			}
+			if (!passwordRepeat || password != passwordRepeat) {
+				window.Form.enableMessage('changeProfilePassword_passwordRepeatError', "{Item!Localization.ChangeProfilePassword_NoPasswordMatchMessage}");
+				inputValid = false;
+			}
+			if (!inputValid) {
+				window.View.Form.stopSubmitting();
+				window.Environment.stopFetching();
+				return;
+			}
+			try {
+				const data = {
+					PWD: password
+				};
+				const response = await fetch(`${window.Environment.Domain}/profile/change-profile-password`, {
+					method: 'POST',
+					headers: {
+						'Content-Type': 'application/json'
+					},
+					body: JSON.stringify(data)
+				});
+				if (response.ok) {
+					const result = await response.json();
+					if (result.STATE === 'OK') {
+						this.PasswordFormField.value = "";
+						this.PasswordRepeatFormField.value = "";
+						window.Form.enableMessage('changeProfilePassword_formMessage', "{Item!Localization.ChangeProfilePassword_SuccessMessage}");
+					}
+					else {
+						window.Form.enableMessage('changeProfilePassword_formError', "{Item!Localization.ChangeProfilePassword_FailedMessage}");
+					}
+				}
+				else {
+					window.Form.enableMessage('changeProfilePassword_formError', "{Item!Localization.ChangeProfilePassword_FailedMessage}");
+				}
+			}
+			catch (error) {
+				console.log(error);
+				window.Form.enableMessage('changeProfilePassword_formError', "{Item!Localization.ChangeProfilePassword_FailedMessage}");
+			}
+			finally {
+				window.View.Form.stopSubmitting();
+				window.Environment.stopFetching();
+				this.edited();
+			}
+		}
+	};
+	window.View.UpdateProfileData = {
+		init(firstName, lastName, bornIsoString, lanCode) {
+			const monthPickerOptions = [
+				{ value: 1, label: '{Item!Localization.UpdateProfileData_JanuaryLabel}' },
+				{ value: 2, label: '{Item!Localization.UpdateProfileData_FebruaryLabel}' },
+				{ value: 3, label: '{Item!Localization.UpdateProfileData_MarchLabel}' },
+				{ value: 4, label: '{Item!Localization.UpdateProfileData_AprilLabel}' },
+				{ value: 5, label: '{Item!Localization.UpdateProfileData_MayLabel}' },
+				{ value: 6, label: '{Item!Localization.UpdateProfileData_JuneLabel}' },
+				{ value: 7, label: '{Item!Localization.UpdateProfileData_JulyLabel}' },
+				{ value: 8, label: '{Item!Localization.UpdateProfileData_AugustLabel}' },
+				{ value: 9, label: '{Item!Localization.UpdateProfileData_SeptemberLabel}' },
+				{ value: 10, label: '{Item!Localization.UpdateProfileData_OctoberLabel}' },
+				{ value: 11, label: '{Item!Localization.UpdateProfileData_NovemberLabel}' },
+				{ value: 12, label: '{Item!Localization.UpdateProfileData_DecemberLabel}' }
+			];
+			const languagePickerOptions = [
+				{ value: 'ENG', label: '{Item!Localization.UpdateProfileData_EnglishLabel}' },
+				{ value: 'GER', label: '{Item!Localization.UpdateProfileData_GermanLabel}' }
+			];
+			this.FirstNameFormField = window.document.getElementById('updateProfileData_firstNameFormField');
+			this.LastNameFormField = window.document.getElementById('updateProfileData_lastNameFormField');
+			this.BornMonthPicker = new PickerElement('updateProfileData_bornMonthPicker', monthPickerOptions);
+			this.BornDatePicker = new DatePickerElement('updateProfileData_bornDatePicker', this.BornMonthPicker);
+			this.LanguagePicker = new PickerElement('updateProfileData_languagePicker', languagePickerOptions);
+			this.ResetButton = window.document.getElementById('updateProfileData_resetButton');
+			this.FirstName = firstName;
+			this.LastName = lastName;
+			this.BornIsoString = bornIsoString;
+			this.LanCode = lanCode;
+			this.reset();
+		},
+		reset() {
+			this.FirstNameFormField.value = this.FirstName;
+			this.LastNameFormField.value = this.LastName;
+			this.BornDatePicker.setIsoString(this.BornIsoString);
+			this.LanguagePicker.set(this.LanCode);
+			if (this.ResetButton.classList.contains('active')) {
+				this.ResetButton.classList.remove('active');
+			}
+		},
+		edited() {
+			const firstName = this.FirstNameFormField.value;
+			const lastName = this.LastNameFormField.value;
+			const bornIsoString = this.BornDatePicker.getIsoString();
+			const lanCode = this.LanguagePicker.get();
+			if (firstName != this.FirstName || lastName != this.LastName || bornIsoString != this.BornIsoString || lanCode != this.LanCode) {
+				if (!this.ResetButton.classList.contains('active')) {
+					this.ResetButton.classList.add('active');
+				}
+			}
+			else {
+				if (this.ResetButton.classList.contains('active')) {
+					this.ResetButton.classList.remove('active');
+				}
+			}
+		},
+		async submit() {
+			if (!window.Environment.startFetching()) return;
+			window.View.Form.startSubmitting();
+			let inputValid = true;
+			const lastName = this.LastNameFormField.value;
+			const firstName = this.FirstNameFormField.value;
+			const bornDate = this.BornDatePicker.getDate();
+			const bornIsoString = this.BornDatePicker.getIsoString();
+			const today = new Date();
+			const maxBorn = new Date(today.getFullYear() - 18, today.getMonth(), today.getDay());
+			const minBorn = new Date(today.getFullYear() - 120, today.getMonth(), today.getDay());
+			const lanCode = this.LanguagePicker.get();
+			if (!lastName) {
+				window.Form.enableMessage('updateProfileData_lastNameError', "{Item!Localization.UpdateProfileData_InvalidLastNameMessage}");
+				inputValid = false;
+			}
+			if (!firstName) {
+				window.Form.enableMessage('updateProfileData_firstNameError', "{Item!Localization.UpdateProfileData_InvalidFirstNameMessage}");
+				inputValid = false;
+			}
+			if (!bornIsoString || !bornDate || bornDate > maxBorn || bornDate < minBorn) {
+				window.Form.enableMessage('updateProfileData_bornError', "{Item!Localization.UpdateProfileData_InvalidBornMessage}");
+				inputValid = false;
+			}
+			if (!lanCode) {
+				inputValid = false;
+				window.Form.enableMessage('updateProfileData_languageError', "{Item!Localization.UpdateProfileData_InvalidLanguageMessage}");
+			}
+			if (!inputValid) {
+				window.View.Form.stopSubmitting();
+				window.Environment.stopFetching();
+				return;
+			}
+			try {
+				const data = {
+					PRONAME1: lastName,
+					PRONAME2: firstName,
+					PROBORN: bornIsoString,
+					LANCODE: lanCode
+				};
+				const response = await fetch(`${window.Environment.Domain}/profile/update-profile-data`, {
+					method: 'POST',
+					headers: {
+						'Content-Type': 'application/json'
+					},
+					body: JSON.stringify(data)
+				});
+				if (response.ok) {
+					const result = await response.json();
+					if (result.STATE === "OK") {
+						this.LastName = lastName;
+						this.FirstName = firstName;
+						this.BornIsoString = bornIsoString;
+						this.LanCode = lanCode;
+						window.Form.enableMessage('updateProfileData_formMessage', "{Item!Localization.UpdateProfileData_SuccessMessage}");
+					}
+					else {
+						window.Form.enableMessage('updateProfileData_formError', "{Item!Localization.UpdateProfileData_FailedMessage}");
+					}
+				}
+				else {
+					window.Form.enableMessage('updateProfileData_formError', "{Item!Localization.UpdateProfileData_FailedMessage}");
+				}
+			}
+			catch (error) {
+				console.log(error);
+				window.Form.enableMessage('updateProfileData_formError', "{Item!Localization.UpdateProfileData_FailedMessage}");
+			}
+			finally {
+				window.View.Form.stopSubmitting();
+				window.Environment.stopFetching();
+				this.edited();
+			}
+		}
+	};
+	async function initializeMyProfile() {
+		if (!window.Environment.startFetching()) {
+			return false;
+		}
+		try {
+			const response = await fetch(`${window.Environment.Domain}/profile/get-profile-data`, { method: 'GET' });
+			if (response.ok) {
+				const result = await response.json();
+				window.View.Form = new Form();
+				window.View.ChangeProfileEmail.init(result.USE);
+				window.View.ChangeProfilePassword.init();
+				window.View.UpdateProfileData.init(result.PRONAME2, result.PRONAME1, result.PROBORN, result.LANCODE);
+			}
+			else {
+				console.log('error fetching');
+			}
+		}
+		catch (error) {
+			console.log(error);
+		}
+		finally {
+			window.Environment.stopFetching();
+		}
+	}
+	window.logoutProfile = async function () {
+		if (!window.Environment.startFetching()) {
+			return;
+		}
+		try {
+			const response = await fetch(`${window.Environment.Domain}/logout`, { method: 'POST' });
+		}
+		catch (error) {
+			console.log(error);
+		}
+		finally {
+			window.Environment.stopFetching();
+			window.Environment.navigate();
+		}
+	}
+	initializeMyProfile();
+</script>

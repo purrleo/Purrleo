@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:LayoutView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                  xmlns:views="clr-namespace:Purrleo.Applications.Diary.Views"
+                  xmlns:widgetcontrols="clr-namespace:Purrleo.Applications.Diary.Controls.Widget"
+                  x:Class="Purrleo.Applications.Diary.Views.Layout.Goal">
+    <Grid Style="{StaticResource LayoutView}" Margin="20">
+        <ScrollView>
+            <VerticalStackLayout Spacing="20">
+                <widgetcontrols:WidgetEntry HorizontalOptions="Fill" Text="{Binding Name}"/>
+                <widgetcontrols:WidgetPicker HorizontalOptions="Center" SelectedIndex="{Binding Type}" ItemsSource="{DynamicResource GoalTypes}"/>
+
+                <Grid HorizontalOptions="Center" ColumnSpacing="10" RowSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Label Style="{StaticResource MediumLabel}" Grid.Column="0" Grid.Row="0" Text="Begin"/>
+                    <widgetcontrols:WidgetDatePicker Grid.Column="1" Grid.Row="0" Date="{Binding BDate}"/>
+                    <Label Style="{StaticResource MediumLabel}" Grid.Column="0" Grid.Row="1" Text="End"/>
+                    <widgetcontrols:WidgetDatePicker Grid.Column="1" Grid.Row="1" Date="{Binding EDate}"/>
+                </Grid>
+
+                <HorizontalStackLayout HorizontalOptions="Center">
+                    <Label Style="{StaticResource MediumLabel}" Grid.Column="0" VerticalOptions="Center" Text="Checkable"/>
+                    <widgetcontrols:WidgetCheckBox Grid.Column="1" IsChecked="{Binding HasQuantity}"/>
+                </HorizontalStackLayout>
+
+                <widgetcontrols:WidgetEntry HorizontalOptions="Fill" IsEnabled="{Binding HasQuantity}" IsVisible="{Binding HasQuantity}" Text="{Binding Quantity}" Keyboard="Numeric"/>
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="10" IsEnabled="{Binding HasAmount}" IsVisible="{Binding HasAmount}">
+                    <Label Style="{StaticResource MediumLabel}" Text="Amount: "/>
+                    <Label Style="{StaticResource MediumLabel}" Text="{Binding Amount}"/>
+                    <widgetcontrols:WidgetStepper Increment="1" Value="{Binding Amount}"/>
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</views:LayoutView>

@@ -1,0 +1,303 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net8.0-android;net8.0-ios</TargetFrameworks>
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net8.0-windows10.0.19041.0</TargetFrameworks>
+		<!-- Uncomment to also build the tizen app. You will need to install tizen by following this: https://github.com/Samsung/Tizen.NET -->
+		<!-- <TargetFrameworks>$(TargetFrameworks);net8.0-tizen</TargetFrameworks> -->
+
+		<!-- Note for MacCatalyst:
+		The default runtime is maccatalyst-x64, except in Release config, in which case the default is maccatalyst-x64;maccatalyst-arm64.
+		When specifying both architectures, use the plural <RuntimeIdentifiers> instead of the singular <RuntimeIdentifier>.
+		The Mac App Store will NOT accept apps with ONLY maccatalyst-arm64 indicated;
+		either BOTH runtimes must be indicated or ONLY macatalyst-x64. -->
+		<!-- For example: <RuntimeIdentifiers>maccatalyst-x64;maccatalyst-arm64</RuntimeIdentifiers> -->
+
+		<OutputType>Exe</OutputType>
+		<AssemblyName>Purrleo.Client.Diary</AssemblyName>
+		<RootNamespace>Purrleo.Client.Diary</RootNamespace>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+
+		<!-- Display name -->
+		<ApplicationTitle>Diary</ApplicationTitle>
+
+		<!-- App Identifier -->
+		<ApplicationId>com.companyname.diary</ApplicationId>
+
+		<!-- Versions -->
+		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+		<ApplicationVersion>1</ApplicationVersion>
+
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">11.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+		<BaseOutputPath>../../Output/Client.Diary</BaseOutputPath>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- App Icon -->
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
+
+		<!-- Splash Screen -->
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
+
+		<!-- Images -->
+		<MauiImage Include="Resources\media\icons\*" />
+		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
+
+		<!-- Custom Fonts -->
+		<MauiFont Include="Resources\Fonts\*" />
+
+		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
+		<MauiAsset Include="Resources\raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.Maui" Version="8.0.1" />
+		<PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.3" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="8.0.14" />
+		<PackageReference Include="Microsoft.Maui.Controls.Compatibility" Version="8.0.14" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="8.0.0" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Compile Update="Controls\Calendar\DayGridCell.xaml.cs">
+	    <DependentUpon>DayGridCell.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Controls\Day\Collections\Activities.xaml.cs">
+	    <DependentUpon>Activities.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Controls\Day\Collections\Images.xaml.cs">
+	    <DependentUpon>Images.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Controls\Day\Collections\Tasks.xaml.cs">
+	    <DependentUpon>Tasks.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Controls\Day\Collections\Texts.xaml.cs">
+	    <DependentUpon>Texts.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Controls\Day\Items\Activity.xaml.cs">
+	    <DependentUpon>Activity.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Controls\Day\Items\Image.xaml.cs">
+	    <DependentUpon>Image.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Controls\Day\Items\Task.xaml.cs">
+	    <DependentUpon>Task.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Controls\Day\Items\Text.xaml.cs">
+	    <DependentUpon>Text.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Pages\Start.xaml.cs">
+	    <DependentUpon>Start.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Queries\Queries.Designer.cs">
+	    <DesignTime>True</DesignTime>
+	    <AutoGen>True</AutoGen>
+	    <DependentUpon>Queries.resx</DependentUpon>
+	  </Compile>
+	  <Compile Update="Views\LayoutViews\DayEntry.xaml.cs">
+	    <DependentUpon>DayEntry.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Views\LayoutViews\Goals.xaml.cs">
+	    <DependentUpon>Goals.xaml</DependentUpon>
+	  </Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiXaml Update="Controls\Day\Collections\Activities.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Controls\Day\Items\Activity.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Controls\Day\Items\Image.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Controls\Day\Collections\Tasks.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Controls\Day\Items\Task.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Controls\Day\Collections\Texts.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Controls\Day\Items\Text.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Controls\Day\Collections\Images.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Controls\Goal.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Controls\Layout\SectionSeperator.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Controls\Template.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Controls\Widget\WidgetButton.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Controls\Widget\WidgetCheckBox.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Controls\Widget\WidgetDatePicker.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Controls\Widget\WidgetEditor.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Controls\Widget\WidgetEntry.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Controls\Widget\WidgetImageButton.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Controls\Widget\WidgetPicker.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Controls\Widget\WidgetStepper.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Controls\Widget\WidgetSwitch.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Controls\Widget\WidgetTimePicker.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\About.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\Layout.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\Register.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\Settings.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\Start.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Pages\Login.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Resources\localization\ger.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Resources\localization\fre.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Resources\localization\eng.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Resources\styles\colors.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Resources\styles\controls\widget.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Resources\styles\pages\layout.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Resources\styles\views\calendar.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Resources\styles\views\day.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Resources\styles\views\home.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\LayoutViews\Calendar.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Controls\Calendar\DayGridCell.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\LayoutViews\DayEntry.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\LayoutViews\DayTemplate.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\LayoutViews\Goal.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\LayoutViews\Goals.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\LayoutViews\Home.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\LayoutView.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\LayoutViews\Templates.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="Resources\media\icons\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiAsset Include="Queries\Activities\DeleteActivity.sql" />
+	  <MauiAsset Include="Queries\Activities\InsertActivity.sql" />
+	  <MauiAsset Include="Queries\Activities\SelectActivities.sql" />
+	  <MauiAsset Include="Queries\Activities\UpdateActivity.sql" />
+	  <MauiAsset Include="Queries\DayEntries\InsertDayEntry.sql" />
+	  <MauiAsset Include="Queries\DayEntries\SelectDayEntry.sql" />
+	  <MauiAsset Include="Queries\DayTemplates\DeleteDayTemplate.sql" />
+	  <MauiAsset Include="Queries\DayTemplates\InsertDayTemplate.sql" />
+	  <MauiAsset Include="Queries\DayTemplates\SelectDayTemplates.sql" />
+	  <MauiAsset Include="Queries\DayTemplates\UpdateDayTemplate.sql" />
+	  <MauiAsset Include="Queries\Images\DeleteImage.sql">
+	    <LogicalName>%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+	  </MauiAsset>
+	  <MauiAsset Include="Queries\Images\InsertImage.sql" />
+	  <MauiAsset Include="Queries\Images\SelectImages.sql" />
+	  <MauiAsset Include="Queries\InitializeStorage.sql" />
+	  <MauiAsset Include="Queries\Tasks\DeleteTask.sql">
+	    <LogicalName>%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+	  </MauiAsset>
+	  <MauiAsset Include="Queries\Tasks\InsertTask.sql" />
+	  <MauiAsset Include="Queries\Tasks\SelectTasks.sql" />
+	  <MauiAsset Include="Queries\Tasks\UpdateTask.sql">
+	    <LogicalName>%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+	  </MauiAsset>
+	  <MauiAsset Include="Queries\Texts\DeleteText.sql">
+	    <LogicalName>%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+	  </MauiAsset>
+	  <MauiAsset Include="Queries\Texts\InsertText.sql" />
+	  <MauiAsset Include="Queries\Texts\SelectTexts.sql" />
+	  <MauiAsset Include="Queries\Texts\UpdateText.sql">
+	    <LogicalName>%(RecursiveDir)%(Filename)%(Extension)</LogicalName>
+	  </MauiAsset>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <EmbeddedResource Update="Localization\LayoutViews.de.resx">
+	    <CustomToolNamespace>Purrleo.Applications.Diary.Localization</CustomToolNamespace>
+	  </EmbeddedResource>
+	  <EmbeddedResource Update="Localization\LayoutViews.en.resx">
+	    <CustomToolNamespace>Purrleo.Applications.Diary.Localization</CustomToolNamespace>
+	  </EmbeddedResource>
+	  <EmbeddedResource Update="Queries\Queries.resx">
+	    <Generator>ResXFileCodeGenerator</Generator>
+	    <LastGenOutput>Queries.Designer.cs</LastGenOutput>
+	    <CustomToolNamespace>Purrleo.Applications.Diary</CustomToolNamespace>
+	  </EmbeddedResource>
+	</ItemGroup>
+
+</Project>

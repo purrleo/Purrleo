@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <x:String x:Key="Activities">Activities</x:String>
+    <x:String x:Key="Tasks">Tasks</x:String>
+    <x:String x:Key="Notes">Notes</x:String>
+    
+    <x:Array x:Key="ActivityTypes" Type="{x:Type x:String}">
+        <x:String>Work</x:String>
+        <x:String>Study</x:String>
+        <x:String>Exercise</x:String>
+        <x:String>Chore</x:String>
+        <x:String>Sleep</x:String>
+        <x:String>Free</x:String>
+    </x:Array>
+
+    <x:Array x:Key="TaskPriorities" Type="{x:Type x:String}">
+        <x:String>Very Low</x:String>
+        <x:String>Low</x:String>
+        <x:String>Medium</x:String>
+        <x:String>High</x:String>
+        <x:String>Very High</x:String>
+    </x:Array>
+
+    <x:Array x:Key="TaskTypes" Type="{x:Type x:String}">
+        <x:String>Work</x:String>
+        <x:String>Study</x:String>
+        <x:String>Appointment</x:String>
+        <x:String>Miscellaneous</x:String>
+    </x:Array>
+
+    <x:Array x:Key="GoalTypes" Type="{x:Type x:String}">
+        <x:String>Work</x:String>
+        <x:String>Study</x:String>
+        <x:String>Finance</x:String>
+        <x:String>Exercise</x:String>
+        <x:String>Free</x:String>
+        <x:String>Other</x:String>
+    </x:Array>
+
+</ResourceDictionary>

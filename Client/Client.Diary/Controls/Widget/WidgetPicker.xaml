@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Picker xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+        x:Class="Purrleo.Applications.Diary.Controls.Widget.WidgetPicker">
+    <VisualStateManager.VisualStateGroups>
+        <VisualStateGroup Name="CommonStates">
+            <VisualState Name="Normal">
+                <VisualState.Setters>
+                    <Setter Property="Style" Value="{StaticResource WidgetPickerNormal}"/>
+                </VisualState.Setters>
+            </VisualState>
+            <VisualState Name="Focused">
+                <VisualState.Setters>
+                    <Setter Property="Style" Value="{StaticResource WidgetPickerFocused}"/>
+                </VisualState.Setters>
+            </VisualState>
+            <VisualState Name="Disabled">
+                <VisualState.Setters>
+                    <Setter Property="Style" Value="{StaticResource WidgetPickerDisabled}"/>
+                </VisualState.Setters>
+            </VisualState>
+        </VisualStateGroup>
+    </VisualStateManager.VisualStateGroups>
+</Picker>

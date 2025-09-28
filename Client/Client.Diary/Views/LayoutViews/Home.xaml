@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:LayoutView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                  xmlns:views="clr-namespace:Purrleo.Applications.Diary.Views"
+                  x:Class="Purrleo.Applications.Diary.Views.Layout.Home">
+    <Grid Style="{StaticResource HomeView}">
+        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <ScrollView Grid.Row="0">
+            <Border x:Name="TodayWidget" Style="{StaticResource HomeWidget}">
+                <VerticalStackLayout>
+                    <Label Text="Good Morning!" Style="{StaticResource LargeLabel}"/>
+                    <Label Text="11.04.2024" Style="{StaticResource MediumLabel}"/>
+                </VerticalStackLayout>
+            </Border>
+        </ScrollView>
+        <Grid Grid.Row="1" >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <ImageButton x:Name="HomeCalendarNavButton" Style="{StaticResource HomeNavButton}" Grid.Column="0" Source="calendar.png" Clicked="PushCalendar"/>
+            <ImageButton x:Name="HomeGoalsNavButton" Style="{StaticResource HomeNavButton}" Grid.Column="1" Source="goal.png" Clicked="PushGoals"/>
+            <ImageButton x:Name="HomeTemplatesNavButton" Style="{StaticResource HomeNavButton}" Grid.Column="2" Source="other.png" Clicked="PushTemplates"/>
+        </Grid>
+    </Grid>
+</views:LayoutView>

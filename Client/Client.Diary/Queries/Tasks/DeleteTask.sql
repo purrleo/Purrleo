@@ -1,0 +1,1 @@
+﻿delete from PurrTasks where TasId = $TasId;

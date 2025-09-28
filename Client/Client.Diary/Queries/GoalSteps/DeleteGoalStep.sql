@@ -1,0 +1,1 @@
+﻿delete from PurrGoalSteps where GosId = $GosId;

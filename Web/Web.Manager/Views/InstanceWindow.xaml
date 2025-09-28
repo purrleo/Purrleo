@@ -1,0 +1,34 @@
+﻿<Window x:Class="Purrleo.Web.Manager.Views.InstanceWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Purrleo.Web.Manager.Views"
+        xmlns:loc="clr-namespace:Purrleo.Web.Manager.Localization"
+        mc:Ignorable="d"
+        Title="InstanceWindow" Height="450" Width="800">
+
+    <ScrollViewer>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Label Grid.Row="0" Style="{StaticResource DefaultLabel}" Content="{Binding Name}"/>
+            <Label Grid.Row="1" Style="{StaticResource DescLabel}" Content="{loc:RT Key=Settings}"/>
+            <TextBox Grid.Row="2" Style="{StaticResource SettingsTextBox}" Text="{Binding Settings}" />
+            <Grid Grid.Row="3">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="1" Content="{loc:RT Key=Cancel}" Click="Cancel"/>
+                <Button Grid.Column="2" Content="{loc:RT Key=Submit}" Click="Submit"/>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+
+</Window>

@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<!--Project Definition-->
+	<PropertyGroup>
+		<TargetFramework>net8.0-windows</TargetFramework>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<UseWPF>true</UseWPF>
+		<AssemblyName>Purrleo.Modules.WPF.Host</AssemblyName>
+		<RootNamespace>Purrleo.Modules.WPF.Host</RootNamespace>
+		<BaseOutputPath>../../../Output/Modules.WPF.Host</BaseOutputPath>
+	</PropertyGroup>
+	<!--Project References-->
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\Core\Core.App\Core.App.csproj" />
+		<ProjectReference Include="..\..\..\Extensions\Extensions.DateTime\Extensions.DateTime.csproj" />
+		<ProjectReference Include="..\..\..\Extensions\Extensions.Enum\Extensions.Enum.csproj" />
+		<ProjectReference Include="..\..\..\Extensions\Extensions.Timespan\Extensions.TimeSpan.csproj" />
+	</ItemGroup>
+</Project>

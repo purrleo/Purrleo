@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:layoutcontrols="clr-namespace:Purrleo.Applications.Diary.Controls.Layout"
+             xmlns:widgetcontrols="clr-namespace:Purrleo.Applications.Diary.Controls.Widget"
+             x:Class="Purrleo.Applications.Diary.Pages.Settings">
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout>
+
+                <layoutcontrols:SectionSeperator Text="Profile"/>
+
+                <Grid>
+                    
+                </Grid>
+
+                <Grid>
+                    
+                </Grid>
+                
+                <layoutcontrols:SectionSeperator Text="General"/>
+
+                <Grid>
+
+                    <Label Text="Language" />
+                    <widgetcontrols:WidgetPicker />
+
+                    <Label Text="Theme" />
+                    <widgetcontrols:WidgetSwitch />
+
+                </Grid>
+
+                <layoutcontrols:SectionSeperator Text="Storage"/>
+
+                <HorizontalStackLayout>
+                    
+                </HorizontalStackLayout>
+                
+                <layoutcontrols:SectionSeperator Text="Backup"/>
+
+                <HorizontalStackLayout>
+                    
+                </HorizontalStackLayout>
+
+                
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+    
+    
+    
+</ContentPage>

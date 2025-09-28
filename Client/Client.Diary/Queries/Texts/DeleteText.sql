@@ -1,0 +1,1 @@
+﻿delete from PurrTexts where TexId = $TexId;

@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html>
+	<html lang="{Item!Environment.Language}" id="html">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+		<meta name="format-detection" content="telephone=no" />
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+		<title></title>
+		<script>
+			const userAgent = navigator.userAgent.toLowerCase();
+			if (userAgent.includes("mobile") || userAgent.includes("android") || userAgent.includes("iphone") || userAgent.includes("ipad")) {
+				document.documentElement.style.fontSize = `${window.screen.width / 37.5}px`;
+			}
+			else {
+				document.documentElement.style.fontSize = `10px`;
+			}
+		</script>
+		<link id="themeStylesheet" rel="stylesheet" href="{Item!Environment.Domain}/get-resource?file=colors.{Item!Environment.Theme}&type=css&version={Item!Environment.Version}" />
+		<link id="mainStylesheet" rel="stylesheet" href="{Item!Environment.Domain}/get-resource?file=main&type=css&replace-utf8=True&version={Item!Environment.Version}" />
+		<link id="formsStylesheet" rel="stylesheet" href="{Item!Environment.Domain}/get-resource?file=forms.{Item!Environment.ClientType}&replace-utf8=True&type=css&version={Item!Environment.Version}" />
+		<link id="layoutStylesheet" rel="stylesheet" href="{Item!Environment.Domain}/get-resource?file=layout.{Item!Environment.ClientType}&type=css&version={Item!Environment.Version}" />
+	</head>
+	<body id="layoutBody" onscroll="window.Layout.handleLayoutScrolled()" style="overflow-y: auto; overflow-x: hidden;">
+		<header id="navigationBar">
+			<nav class="bar">
+				<img id="navigationBarLogo" onmousedown="window.Environment.navigate()"
+					 src="{Item!Environment.Domain}/get-resource?file=logo%2F{Item!Environment.Theme}%2Flower&type=png&version={Item!Environment.Version}" />
+				<img id="navigationExpanderTool" onmousedown="window.LayoutNavigationExpander.open()" src="{Item!Environment.Domain}/get-resource?file=ui%2F{Item!Environment.Theme}%2Fmore&type=png&version={Item!Environment.Version}" />
+				<div id="navigationBarItems">
+					<label class="interactable hoverable regular font-size-04 element-01-color" style="font-family: var(--font-02-regular); margin-right: 2rem" onmousedown="window.Layout.navigateLayoutView('about-me')">{Item!Localization.AboutMe-NavLabel}</label>
+					<label class="interactable hoverable regular font-size-04 element-01-color" style="font-family: var(--font-02-regular); margin-right: 2rem " onmousedown="window.Layout.navigateLayoutView('portfolio')">{Item!Localization.Portfolio-NavLabel}</label>
+					<img class="interactable hoverable" style="height: 4rem" onmousedown="window.Layout.profileButtonClicked()" src="{Item!Environment.Domain}/get-resource?file=ui%2F{Item!Environment.Theme}%2Fuser&type=png&version={Item!Environment.Version}" />
+				</div>
+			</nav>
+		</header>
+		<div id="viewDocker"></div>
+		<footer>
+			<div style="align-items:center; display: flex; flex-direction: column; padding: 0.5rem">
+				<div class="bar" style="padding-bottom: 0.5rem">
+					<div id="themePicker" class="picker font-size-04" onmouseover="window.ThemePicker.open()" onmouseout="window.ThemePicker.close()">
+						<img class="pickerIcon" style="height: 2.4rem" src="{Item!Environment.Domain}/get-resource?file=ui%2F{Item!Environment.Theme}%2Ftheme&type=png&version={Item!Environment.Version}" />
+						<label class="pickerListLabel hoverable">{Item!Localization.ThemeLabel}</label>
+						<ul class="pickerList" style="top: 0; transform: translateY(-100%)">
+							<li class="pickerListItem" onmousedown="window.Environment.setTheme('light')">{Item!Localization.LightThemeLabel}</li>
+							<li class="pickerListItem" onmousedown="window.Environment.setTheme('dark')">{Item!Localization.DarkThemeLabel}</li>
+						</ul>
+					</div>
+					<div id="languagePicker" class="picker font-size-04" onmouseover="window.LanguagePicker.open()" onmouseout="window.LanguagePicker.close()">
+						<img class="pickerIcon" style="height: 2.4rem" src="{Item!Environment.Domain}/get-resource?file=ui%2F{Item!Environment.Theme}%2Flanguage&type=png&version={Item!Environment.Version}" />
+						<label class="pickerListLabel hoverable">{Item!Localization.LanguageLabel}</label>
+						<ul class="pickerList" style="top: 0; transform: translateY(-100%)">
+							<li class="pickerListItem" onmousedown="window.Environment.setLanguage('en')">{Item!Localization.EnglishLanguageLabel}</li>
+							<li class="pickerListItem" onmousedown="window.Environment.setLanguage('de')">{Item!Localization.GermanLanguageLabel}</li>
+						</ul>
+					</div>
+				</div>
+				<div class="bar" style="padding-bottom: 0.5rem">
+					<img class="interactable hoverable" style="cursor: pointer; height: 2.4rem; margin-left: 1rem" onmousedown="window.Environment.newTab('https://www.linkedin.com/in/leonard-haghofer')"
+						 src="{Item!Environment.Domain}/get-resource?file=ui%2F{Item!Environment.Theme}%2Flinkedin&type=png&version={Item!Environment.Version}" />
+					<img class="interactable hoverable" style="cursor: pointer; height: 2.4rem; margin-left: 1rem" onmousedown="window.Environment.newTab('https://play.google.com/')"
+						 src="{Item!Environment.Domain}/get-resource?file=ui%2F{Item!Environment.Theme}%2Fplaystore&type=png&version={Item!Environment.Version}" />
+					<img class="interactable hoverable" style="cursor: pointer; height: 2.4rem; margin-left: 1rem" onmousedown="window.Environment.newTab('https://store.steampowered.com/')"
+						 src="{Item!Environment.Domain}/get-resource?file=ui%2F{Item!Environment.Theme}%2Fsteam&type=png&version={Item!Environment.Version}" />
+				</div>
+				<div class="bar" style="padding-bottom: 0.5rem">
+					<p class="layout-bar-item regular font-size-03 element-01-color" style="font-family: var(--font-02-regular); margin: 0">
+						<a>© {Item!Environment.Year} Purrleo</a>
+						<a> • </a>
+						<a class="interactable hoverable" onmousedown="window.Layout.navigateLayoutView('terms-and-conditions')">{Item!Localization.TermsAndConditionsLabel}</a>
+						<a> • </a>
+						<a class="interactable hoverable" onmousedown="window.Layout.navigateLayoutView('privacy-policy')">{Item!Localization.PrivacyPolicyLabel}</a>
+					</p>
+				</div>
+			</div>
+		</footer>
+		<div id="layoutNavigationExpander" class="navigation-expander">
+			<div class="navigation-expander-content">
+				<div class="navigation-expander-header">
+					<img class="interactable hoverable" style="height: 100%" onmousedown="window.LayoutNavigationExpander.close(); window.Layout.profileButtonClicked()" src="{Item!Environment.Domain}/get-resource?file=ui%2F{Item!Environment.Theme}%2Fuser&type=png&version={Item!Environment.Version}" />
+					<img class="interactable hoverable" style="height: 100%" onmousedown="window.LayoutNavigationExpander.close()" src="{Item!Environment.Domain}/get-resource?file=ui%2F{Item!Environment.Theme}%2Fclose&type=png&version={Item!Environment.Version}" />
+				</div>
+				<div style="display: flex; flex-direction: column">
+					<label class="interactable hoverable font-size-06 element-01-color" style="font-family: var(--font-02-regular); padding: 1rem" onmousedown="window.LayoutNavigationExpander.close(); window.Layout.navigateLayoutView('about-me')">{Item!Localization.AboutMe-NavLabel}</label>
+					<label class="interactable hoverable font-size-06 element-01-color" style="font-family: var(--font-02-regular); padding: 1rem" onmousedown="window.LayoutNavigationExpander.close(); window.Layout.navigateLayoutView('portfolio')">{Item!Localization.Portfolio-NavLabel}</label>
+				</div>
+			</div>
+		</div>
+		<script id="headerScript">
+			window.environmentParams = {
+				actionKey: "{Item!Environment.ActionKey}",
+				actionType: "{Item!Environment.ActionType}",
+				clientType: "{Item!Environment.ClientType}",
+				domain: "{Item!Environment.Domain}",
+				language: "{Item!Environment.Language}",
+				redirect: "{Item!Environment.Redirect}",
+				theme: "{Item!Environment.Theme}",
+				version: "{Item!Environment.Version}"
+			};
+			Object.freeze(window.environmentParams);
+			document.addEventListener('EnvironmentLoaded', () => {
+				const themePickerOptions = [
+					{ value: 'light', label: '{Item!Localization.EnglishLanguageLabel}' },
+					{ value: 'dark', label: '{Item!Localization.DarkThemeLabel}' }
+				];
+				const languagePickerOptions = [
+					{ value: 'en', label: '{Item!Localization.EnglishLanguageLabel}' },
+					{ value: 'de', label: '{Item!Localization.GermanLanguageLabel}' }
+				];
+				window.ThemePicker = new PickerElement('themePicker', themePickerOptions, true);
+				window.LanguagePicker = new PickerElement('languagePicker', languagePickerOptions, true);
+				window.ThemePicker.set('{Item!Environment.Theme}');
+				window.LanguagePicker.set('{Item!Environment.Language}');
+				window.Environment.addPickers([window.ThemePicker, window.LanguagePicker]);
+				window.LayoutNavigationExpander = new NavigationExpanderElement('layoutNavigationExpander');
+			});
+		</script>
+		<script id="mainScript" src="{Item!Environment.Domain}/get-resource?file=main&type=js&version={Item!Environment.Version}"></script>
+		<script id="formGenericScript" src="{Item!Environment.Domain}/get-resource?file=forms&type=js&version={Item!Environment.Version}"></script>
+		<script id="layoutScript" src="{Item!Environment.Domain}/get-resource?file=layout&type=js&version={Item!Environment.Version}"></script>
+	</body>
+</html>

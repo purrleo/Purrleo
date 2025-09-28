@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Purrleo.Applications.Diary.Pages.Layout"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{StaticResource VeryDarkTheme}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <!--NavBar-->
+        <Grid x:Name="LayoutNavBar" Style="{StaticResource LayoutNavBar}" Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <ImageButton x:Name="LayoutBackButton" Style="{StaticResource LayoutNavBarItem}" Grid.Column="0" Source="back.png" Clicked="PopView" InputTransparent="True" IsVisible="False"/>
+            <Label x:Name="ViewTitle" Style="{StaticResource HugeLabel}" Grid.Column="1" VerticalTextAlignment="Center" Padding="5"/>
+            <ImageButton x:Name="LayoutSettingsButton" Style="{StaticResource LayoutNavBarItem}" Grid.Column="2" Source="settings.png" Clicked="PushSettings"/>
+            <ImageButton x:Name="LayoutProfileButton" Style="{StaticResource LayoutNavBarItem}" Grid.Column="3" Source="profile.png" Clicked="PushProfile"/>
+        </Grid>
+        <!--Content-->
+        <ContentView x:Name="LayoutContent" Grid.Row="1"/>
+    </Grid>
+</ContentPage>

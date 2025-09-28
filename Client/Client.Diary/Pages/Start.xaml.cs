@@ -1,0 +1,9 @@
+namespace Purrleo.Applications.Diary.Pages;
+
+public partial class Start : ContentPage
+{
+	public Start()
+	{
+		InitializeComponent();
+	}
+}

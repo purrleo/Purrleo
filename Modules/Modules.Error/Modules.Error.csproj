@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<!--Project Definition-->
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <AssemblyName>Purrleo.Modules.Error</AssemblyName>
+        <RootNamespace>Purrleo.Modules.Error</RootNamespace>
+		<BaseOutputPath>../../Output/Modules.Error</BaseOutputPath>
+    </PropertyGroup>
+	<!--Project References-->
+    <ItemGroup>
+        <ProjectReference Include="..\..\Extensions\Extensions.Enum\Extensions.Enum.csproj" />
+        <ProjectReference Include="..\Modules.Logging\Modules.Logging.csproj" />
+    </ItemGroup>
+</Project>

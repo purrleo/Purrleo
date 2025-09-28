@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<!--Project Definition-->
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <AssemblyName>Purrleo.Core.Data.Media</AssemblyName>
+        <RootNamespace>Purrleo.Core.Data.Media</RootNamespace>
+        <BaseOutputPath>../../../Output/Core.Data.Media</BaseOutputPath>
+    </PropertyGroup>
+	<!--Resources-->
+    <ItemGroup>
+        <Resource Include="Fonts\**\*.ttf" />
+        <Resource Include="Images\**\*.png" />
+        <Resource Include="Icons\**\*.ico" />
+    </ItemGroup>
+</Project>

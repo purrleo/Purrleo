@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Settings>
+	<!--Address & Ports-->
+	<!--Set to "http://localhost:443" for development and "https://www.purrleo.com" for production! (Full Domain)-->
+	<Address>http://localhost:443</Address>
+	<HttpsPort>443</HttpsPort>
+	<HttpPort>80</HttpPort>
+	<!--Reverse Proxies-->
+	<ReverseProxy>False</ReverseProxy>
+	<!--Dynamic file directories-->
+	<ViewDirectory>...</ViewDirectory>
+	<ResourceDirectory>...</ResourceDirectory>
+	<!--Certificate-->
+	<Certificate>
+		<Use>False</Use>
+		<Path>...</Path>
+		<Password>...</Password>
+	</Certificate>
+	<!--Cookies-->
+	<Cookies>
+		<!--Set to "localhost" for development and "www.purrleo.com" for production! (Cookie Domain)-->
+		<Domain>localhost</Domain>
+		<Secure>True</Secure>
+	</Cookies>
+	<!--Encryption-->
+	<Encryption>
+		<AES>
+			<Key>****</Key>
+			<IV>****</IV>
+		</AES>
+	</Encryption>
+	<!--API-Access-->
+	<API>
+		<AccessAPIConfig>
+			<TargetDomain>http://localhost:30001</TargetDomain>
+			<ClientVolume>100</ClientVolume>
+			<ClientTimeout>10</ClientTimeout>
+		</AccessAPIConfig>
+		<ProfileAPIConfig>
+			<TargetDomain>http://localhost:31001</TargetDomain>
+			<ClientVolume>100</ClientVolume>
+			<ClientTimeout>10</ClientTimeout>
+		</ProfileAPIConfig>
+		<ProfileStorageAPIConfig>
+			<TargetDomain>http://localhost:32001</TargetDomain>
+			<ClientVolume>100</ClientVolume>
+			<ClientTimeout>10</ClientTimeout>
+		</ProfileStorageAPIConfig>	
+	</API>
+</Settings>

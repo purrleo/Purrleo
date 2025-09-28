@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<!--Project Definition-->
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<AssemblyName>Purrleo.Web.API.Access</AssemblyName>
+		<RootNamespace>Purrleo.Web.API.Access</RootNamespace>
+		<BaseOutputPath>../../../Output/Web.API.Access</BaseOutputPath>
+	</PropertyGroup>
+	<!--Project References-->
+	<ItemGroup>
+	  <ProjectReference Include="..\..\..\Core\Core.Web\Core.Web.Api\Core.Web.API.csproj" />
+	  <ProjectReference Include="..\..\..\Extensions\Extensions.Enum\Extensions.Enum.csproj" />
+	</ItemGroup>
+</Project>

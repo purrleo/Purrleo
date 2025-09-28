@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<!--Project Definition-->
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <AssemblyName>Purrleo.Modules.Serialization.Json</AssemblyName>
+        <RootNamespace>Purrleo.Modules.Serialization.Json</RootNamespace>
+		<BaseOutputPath>../../../Output/Modules.Serialization.Json</BaseOutputPath>
+    </PropertyGroup>
+	<!--Package References-->
+    <ItemGroup>
+        <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    </ItemGroup>
+    <ItemGroup>
+      <ProjectReference Include="..\..\..\Extensions\Extensions.DateTime\Extensions.DateTime.csproj" />
+      <ProjectReference Include="..\..\..\Extensions\Extensions.Enum\Extensions.Enum.csproj" />
+      <ProjectReference Include="..\..\..\Extensions\Extensions.Guid\Extensions.Guid.csproj" />
+    </ItemGroup>
+	<!--Project References-->
+</Project>

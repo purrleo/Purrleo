@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:LayoutView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                  xmlns:views="clr-namespace:Purrleo.Applications.Diary.Views"
+                  xmlns:layoutcontrols="clr-namespace:Purrleo.Applications.Diary.Controls.Layout"
+                  x:Class="Purrleo.Applications.Diary.Views.Layout.Goals">
+    <Grid Style="{StaticResource LayoutView}">
+        <ScrollView>
+            <VerticalStackLayout>
+                <layoutcontrols:SectionSeperator Text="Current Goals" IsEnabled="{Binding HasCurrentGoals}" IsVisible="{Binding HasCurrentGoals}"/>
+                <VerticalStackLayout x:Name="CurrentGoalCollection" IsEnabled="{Binding HasCurrentGoals}" IsVisible="{Binding HasCurrentGoals}" Padding="5"/>
+                <layoutcontrols:SectionSeperator Text="Future Goals" IsEnabled="{Binding HasFutureGoals}" IsVisible="{Binding HasFutureGoals}"/>
+                <VerticalStackLayout x:Name="FutureGoalCollection" IsEnabled="{Binding HasFutureGoals}" IsVisible="{Binding HasFutureGoals}" Padding="5"/>
+                <layoutcontrols:SectionSeperator Text="Past Goals" IsEnabled="{Binding HasPastGoals}" IsVisible="{Binding HasPastGoals}"/>
+                <VerticalStackLayout x:Name="PastGoalCollection" IsEnabled="{Binding HasPastGoals}" IsVisible="{Binding HasPastGoals}" Padding="5"/>
+                <Button x:Name="AddButton" Style="{StaticResource AddButton}" Text="Add" Clicked="Insert"/>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</views:LayoutView>

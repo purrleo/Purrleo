@@ -1,0 +1,46 @@
+﻿body {
+    background-color: var(--background-01-color);
+    margin: 0;
+}
+
+#viewContainer {
+    align-items: center;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
+#prompt {
+    background-color: var(--background-01-color);
+    box-shadow: var(--shadow-03);
+    box-sizing: border-box;
+    margin: 2rem;
+    padding: 4rem;
+    width: 45rem;
+    z-index: 1;
+}
+
+#promptLogo {
+    padding-bottom: 1rem;
+    width: 16rem;
+}
+
+    #promptLogo:hover {
+        cursor: pointer;
+    }
+
+@media (max-width: 600px) {
+    #prompt {
+        flex-grow: 1;
+        height: 100%;
+        margin: 0;
+        width: 100%;
+    }
+}

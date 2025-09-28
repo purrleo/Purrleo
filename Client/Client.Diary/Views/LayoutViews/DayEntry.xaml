@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:LayoutView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                  xmlns:views="clr-namespace:Purrleo.Applications.Diary.Views"
+                  x:Class="Purrleo.Applications.Diary.Views.Layout.DayEntry">
+    <Grid Style="{StaticResource DayEntryView}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <ScrollView Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="4">
+            <VerticalStackLayout Grid.Row="1">
+                <ContentView x:Name="DayContent"/>
+                <Button x:Name="AddButton" Style="{StaticResource DayAddButton}" Text="Add" Clicked="Insert"/>
+            </VerticalStackLayout>
+            
+        </ScrollView>
+        <Grid Style="{StaticResource DayNavBar}" Grid.Column="0" Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <ImageButton Style="{StaticResource DayNavButton}" Grid.Column="0" Grid.Row="0" Source="activity.png" Clicked="DisplayActivities"/>
+            <ImageButton Style="{StaticResource DayNavButton}" Grid.Column="1" Grid.Row="0" Source="task.png" Clicked="DisplayTasks"/>
+            <ImageButton Style="{StaticResource DayNavButton}" Grid.Column="2" Grid.Row="0" Source="text.png" Clicked="DisplayTexts"/>
+            <ImageButton Style="{StaticResource DayNavButton}" Grid.Column="3" Grid.Row="0" Source="shopping.png" Clicked="DisplayImages"/>
+        </Grid>
+    </Grid>
+</views:LayoutView>

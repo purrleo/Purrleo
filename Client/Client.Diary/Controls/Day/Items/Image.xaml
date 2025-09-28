@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<daycontrols:Item xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                  xmlns:daycontrols="clr-namespace:Purrleo.Applications.Diary.Controls.Day"
+                  xmlns:widgetcontrols="clr-namespace:Purrleo.Applications.Diary.Controls.Widget"
+                  x:Class="Purrleo.Applications.Diary.Controls.Day.Items.Image">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="25"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="25"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Image Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2" Grid.RowSpan="2" Aspect="AspectFill" Source="{Binding Data}"/>
+        <ImageButton Grid.Column="1" Grid.Row="0" Source="delete.png" Clicked="QueryDelete"/>
+    </Grid>
+</daycontrols:Item>

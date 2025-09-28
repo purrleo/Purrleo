@@ -1,0 +1,1 @@
+﻿delete from PurrImages where ImgId = $ImgId;

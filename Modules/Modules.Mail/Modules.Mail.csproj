@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<!--Project Definition-->
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <AssemblyName>Purrleo.Modules.Mail</AssemblyName>
+        <RootNamespace>Purrleo.Modules.Mail</RootNamespace>
+		<BaseOutputPath>../../Output/Modules.Mail</BaseOutputPath>
+    </PropertyGroup>
+	<!--Project References-->
+    <ItemGroup>
+        <ProjectReference Include="..\..\Database\Database.Models\Database.Models.csproj" />
+        <ProjectReference Include="..\..\Extensions\Extensions.Enum\Extensions.Enum.csproj" />
+        <ProjectReference Include="..\..\Extensions\Extensions.JObject\Extensions.JObject.csproj" />
+        <ProjectReference Include="..\Modules.Database\Modules.Database.csproj" />
+    </ItemGroup>
+	<!--Resources-->
+	<ItemGroup>
+	  <EmbeddedResource Include="Queries\**\*.sql" />
+	</ItemGroup>
+</Project>

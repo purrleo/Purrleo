@@ -1,0 +1,1 @@
+﻿delete from PurrActivities where ActId = $ActId;

@@ -1,0 +1,239 @@
+﻿<!DOCTYPE html>
+<html lang="{Item!Environment.Language}">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+	<meta name="format-detection" content="telephone=no" />
+	<meta name="apple-mobile-web-app-capable" content="yes" />
+	<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+	<title>{Item!Localization.Title}</title>
+	<script>
+		const userAgent = navigator.userAgent.toLowerCase();
+		if (userAgent.includes("mobile") || userAgent.includes("android") || userAgent.includes("iphone") || userAgent.includes("ipad")) {
+			document.documentElement.style.fontSize = `${window.screen.width / 37.5}px`;
+		}
+		else {
+			document.documentElement.style.fontSize = `10px`;
+		}
+	</script>
+	<link id="themeStylesheet" rel="stylesheet" href="{Item!Environment.Domain}/get-resource?file=colors.{Item!Environment.Theme}&type=css&version={Item!Environment.Version}" />
+	<link id="mainStylesheet" rel="stylesheet" href="{Item!Environment.Domain}/get-resource?file=main&type=css&replace-utf8=True&version={Item!Environment.Version}" />
+	<link id="formDocumentStylesheet" rel="stylesheet" href="{Item!Environment.Domain}/get-resource?file=form-document.{Item!Environment.ClientType}&replace-utf8=True&type=css&version={Item!Environment.Version}" />
+	<link id="formsStylesheet" rel="stylesheet" href="{Item!Environment.Domain}/get-resource?file=forms.{Item!Environment.ClientType}&replace-utf8=True&type=css&version={Item!Environment.Version}" />
+</head>
+<body>
+	<div id="viewContainer" style="background-image: url('{Item!Environment.Domain}/get-resource?file=background-fade.{Item!Environment.Theme}&type=svg&version={Item!Environment.Version}')">
+		<div id="prompt" class="form-container">
+			<img id="promptLogo" style="padding-bottom: 1rem" onmousedown="window.Environment.navigate()" src="{Item!Environment.Domain}/get-resource?file=logo%2F{Item!Environment.Theme}%2Fupper&type=png&version={Item!Environment.Version}" />
+			<div id="promptContent" class="fade-in from-right-03">
+				<p class="regular font-size-04 element-01-color" style="padding-bottom: 1rem">{Item!Localization.Header}</p>
+				<div class="form-field" style="margin-bottom: 1rem">
+					<p id="usernameError" class="form-message error"></p>
+					<input id="usernameFormField" placeholder="{Item!Localization.UsernamePlaceholder}" type="email" />
+				</div>
+				<div class="form-field" style="margin-bottom: 1rem">
+					<p id="passwordError" class="form-message error"></p>
+					<input id="passwordFormField" placeholder="{Item!Localization.PasswordPlaceholder}" type="password" />
+				</div>
+				<div class="form-field" style="margin-bottom: 1rem">
+					<p id="repeatPasswordError" class="form-message error"></p>
+					<input id="repeatPasswordFormField" placeholder="{Item!Localization.PasswordRepeatPlaceholder}" type="password" />
+				</div>
+				<div class="form-field" style="margin-bottom: 1rem">
+					<p id="lastNameError" class="form-message error"></p>
+					<input id="lastNameFormField" placeholder="{Item!Localization.LastNamePlaceholder}" />
+				</div>
+				<div class="form-field" style="margin-bottom: 1rem">
+					<p id="firstNameError" class="form-message error"></p>
+					<input id="firstNameFormField" placeholder="{Item!Localization.FirstNamePlaceholder}" />
+				</div>
+				<div class="form-field" style="margin-bottom: 1rem">
+					<p id="bornError" class="form-message error"></p>
+					<table id="bornDatePicker">
+						<tr>
+							<td width="33%">
+								<input class="dayInput" placeholder="{Item!Localization.DayPlaceholder}" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" oninput="this.value = this.value.replace(/[^0-9]/g, '')"/>
+							</td>
+							<td width="34%">
+								<div id="bornMonthPicker" class="picker monthPicker form-picker font-size-03 hoverable" onmouseover="window.BornMonthPicker.open()" onmouseout="window.BornMonthPicker.close()">
+									<label class="pickerListLabel">{Item!Localization.MonthPlaceholder}</label>
+									<ul class="pickerList" style="top: 0; transform: translateY(-100%)">
+										<li class="pickerListItem" onmousedown="window.BornMonthPicker.set(1); window.BornMonthPicker.close();">{Item!Localization.JanuaryLabel}</li>
+										<li class="pickerListItem" onmousedown="window.BornMonthPicker.set(2); window.BornMonthPicker.close();">{Item!Localization.FebruaryLabel}</li>
+										<li class="pickerListItem" onmousedown="window.BornMonthPicker.set(3); window.BornMonthPicker.close();">{Item!Localization.MarchLabel}</li>
+										<li class="pickerListItem" onmousedown="window.BornMonthPicker.set(4); window.BornMonthPicker.close();">{Item!Localization.AprilLabel}</li>
+										<li class="pickerListItem" onmousedown="window.BornMonthPicker.set(5); window.BornMonthPicker.close();">{Item!Localization.MayLabel}</li>
+										<li class="pickerListItem" onmousedown="window.BornMonthPicker.set(6); window.BornMonthPicker.close();">{Item!Localization.JuneLabel}</li>
+										<li class="pickerListItem" onmousedown="window.BornMonthPicker.set(7); window.BornMonthPicker.close();">{Item!Localization.JulyLabel}</li>
+										<li class="pickerListItem" onmousedown="window.BornMonthPicker.set(8); window.BornMonthPicker.close();">{Item!Localization.AugustLabel}</li>
+										<li class="pickerListItem" onmousedown="window.BornMonthPicker.set(9); window.BornMonthPicker.close();">{Item!Localization.SeptemberLabel}</li>
+										<li class="pickerListItem" onmousedown="window.BornMonthPicker.set(10); window.BornMonthPicker.close();">{Item!Localization.OctoberLabel}</li>
+										<li class="pickerListItem" onmousedown="window.BornMonthPicker.set(11); window.BornMonthPicker.close();">{Item!Localization.NovemberLabel}</li>
+										<li class="pickerListItem" onmousedown="window.BornMonthPicker.set(12); window.BornMonthPicker.close();">{Item!Localization.DecemberLabel}</li>
+									</ul>
+									<p class="pickerValue"></p>
+								</div>
+							</td>
+							<td width="33%">
+								<input class="yearInput" placeholder="{Item!Localization.YearPlaceholder}" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" oninput="this.value = this.value.replace(/[^0-9]/g, '')"/>
+							</td>
+						</tr>
+					</table>
+				</div>
+				<div style="margin-bottom: 1rem">
+					<p id="languageError" class="form-message error"></p>
+					<div id="profileLanguagePicker" class="picker font-size-03" onmouseover="window.ProfileLanguagePicker.open()" onmouseout="window.ProfileLanguagePicker.close()">
+						<img class="pickerIcon" style="height: 2.4rem" src="{Item!Environment.Domain}/get-resource?file=ui%2F{Item!Environment.Theme}%2Flanguage&type=png&version={Item!Environment.Version}" />
+						<label class="pickerListLabel hoverable">{Item!Localization.SelectLanguageLabel}</label>
+						<ul class="pickerList" style="top: 0; transform: translateY(-100%)">
+							<li class="pickerListItem" onmousedown="window.ProfileLanguagePicker.set('ENG'); window.ProfileLanguagePicker.close();">{Item!Localization.EnglishLanguageLabel}</li>
+							<li class="pickerListItem" onmousedown="window.ProfileLanguagePicker.set('GER'); window.ProfileLanguagePicker.close();">{Item!Localization.GermanLanguageLabel}</li>
+						</ul>
+						<p class="pickerValue"></p>
+					</div>
+				</div>
+				<p id="requestError" class="form-message error" style="margin-bottom: 1rem" />
+				<div style="align-items: center; display: flex; flex-wrap: wrap; margin-bottom: 1rem">
+					<p class="regular font-size-03 element-01-color" style="padding-right: 1rem">{Item!Localization.AlreadyHaveAnAccountText}</p>
+					<a class="regular font-size-03 link" href="{Item!Environment.Domain}/get-form?form=login&redirect={Item!Environment.RedirectEncoded}&version={Item!Environment.Version}">{Item!Localization.SignInLinkLabel}</a>
+				</div>
+				<div style="align-items: center; display: flex; flex-wrap: wrap; justify-content: end; margin-top: 3rem">
+					<button id="submitButton" class="form-button" onmousedown="window.Form.submit()">{Item!Localization.ContinueLabel}</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	<script id="headerScript">
+		window.environmentParams = {
+			actionKey: "{Item!Environment.ActionKey}",
+			actionType: "{Item!Environment.ActionType}",
+			clientType: "{Item!Environment.ClientType}",
+			domain: "{Item!Environment.Domain}",
+			language: "{Item!Environment.Language}",
+			redirect: "{Item!Environment.Redirect}",
+			theme: "{Item!Environment.Theme}",
+			version: "{Item!Environment.Version}"
+		};
+		Object.freeze(window.environmentParams);
+		document.addEventListener('EnvironmentLoaded', () => {
+			window.Environment.initializeFadeInObserver();
+			const monthPickerOptions = [
+				{ value: 1, label: '{Item!Localization.JanuaryLabel}' },
+				{ value: 2, label: '{Item!Localization.FebruaryLabel}' },
+				{ value: 3, label: '{Item!Localization.MarchLabel}' },
+				{ value: 4, label: '{Item!Localization.AprilLabel}' },
+				{ value: 5, label: '{Item!Localization.MayLabel}' },
+				{ value: 6, label: '{Item!Localization.JuneLabel}' },
+				{ value: 7, label: '{Item!Localization.JulyLabel}' },
+				{ value: 8, label: '{Item!Localization.AugustLabel}' },
+				{ value: 9, label: '{Item!Localization.SeptemberLabel}' },
+				{ value: 10, label: '{Item!Localization.OctoberLabel}' },
+				{ value: 11, label: '{Item!Localization.NovemberLabel}' },
+				{ value: 12, label: '{Item!Localization.DecemberLabel}' }
+			];
+			window.BornMonthPicker = new PickerElement('bornMonthPicker', monthPickerOptions);
+			window.BornDatePicker = new DatePickerElement('bornDatePicker', window.BornMonthPicker);
+			const profileLanguagePickerOptions = [
+				{ value: 'ENG', label: '{Item!Localization.EnglishLanguageLabel}' },
+				{ value: 'GER', label: '{Item!Localization.GermanLanguageLabel}' }
+			];
+			window.ProfileLanguagePicker = new PickerElement('profileLanguagePicker', profileLanguagePickerOptions);
+			window.Environment.addPickers([window.BornMonthPicker, window.ProfileLanguagePicker]);
+		});
+	</script>
+	<script id="mainScript" src="{Item!Environment.Domain}/get-resource?file=main&type=js&version={Item!Environment.Version}"></script>
+	<script id="formGenericScript" src="{Item!Environment.Domain}/get-resource?file=forms&type=js&version={Item!Environment.Version}"></script>
+	<script id="formSpecificScript">
+		window.submitForm = async function () {
+			if (!window.Environment.startFetching()) {
+				return;
+			}
+			let inputValid = true;
+			const username = document.getElementById("usernameFormField").value;
+			const password = document.getElementById("passwordFormField").value;
+			const repeatPassword = document.getElementById("repeatPasswordFormField").value;
+			const lastName = document.getElementById("lastNameFormField").value;
+			const firstName = document.getElementById("firstNameFormField").value;
+			const bornDate = window.BornDatePicker.getDate();
+			const bornIsoString = window.BornDatePicker.getIsoString();
+			const today = new Date();
+			const maxBorn = new Date(today.getFullYear() - 18, today.getMonth(), today.getDay());
+			const minBorn = new Date(today.getFullYear() - 120, today.getMonth(), today.getDay());
+			const lanCode = window.ProfileLanguagePicker.get();
+			if (!username) {
+				window.Form.enableMessage('usernameError', '{Item!Localization.EnterUsernameMessage}');
+				inputValid = false;
+			}
+			if (!password) {
+				window.Form.enableMessage('passwordError', '{Item!Localization.EmptyPasswordMessage}');
+				inputValid = false;
+			}
+			else if (!window.Form.validatePassword(password)) {
+				window.Form.enableMessage('passwordError', "{Item!Localization.InvalidPasswordMessage}");
+				inputValid = false;
+			}
+			if (!repeatPassword || password != repeatPassword) {
+				window.Form.enableMessage('repeatPasswordError', '{Item!Localization.NoPasswordMatchMessage}');
+				inputValid = false;
+			}
+			if (!lastName) {
+				window.Form.enableMessage('lastNameError', '{Item!Localization.InvalidLastNameMessage}');
+				inputValid = false;
+			}
+			if (!firstName) {
+				window.Form.enableMessage('firstNameError', '{Item!Localization.InvalidFirstNameMessage}');
+				inputValid = false;
+			}
+			if (!bornIsoString || !bornDate || bornDate > maxBorn || bornDate < minBorn) {
+				window.Form.enableMessage('bornError', '{Item!Localization.InvalidBornMessage}');
+				inputValid = false;
+			}
+			if (!lanCode) {
+				inputValid = false;
+				window.Form.enableMessage('languageError', '{Item!Localization.SelectLanguageMessage}');
+			}
+			if (!inputValid) {
+				window.Environment.stopFetching();
+				return;
+			}
+			try {
+				let data = {
+					USE: username,
+					PWD: password,
+					PRONAME1: lastName,
+					PRONAME2: firstName,
+					PROBORN: bornIsoString,
+					PTYSDESC: "WEBPROFILEPRIV",
+					LANCODE: lanCode
+				};
+				let response = await fetch(`${window.Environment.Domain}/profile/create-profile`, {
+					method: 'PUT',
+					headers: {
+						'Content-Type': 'application/json',
+					},
+					body: JSON.stringify(data)
+				});
+				if (response.ok) {
+					const result = await response.json();
+					if (result.STATE === "OK") {
+						window.Environment.navigate(`${window.Environment.Domain}/get-form?form=create-profile-success`);
+					}
+					else {
+						window.Form.enableMessage('requestError', '{Item!Localization.CreateProfileFailedMessage}');
+					}
+				}
+				else {
+					window.Form.enableMessage('requestError', '{Item!Localization.CreateProfileFailedMessage}');
+				}
+			}
+			catch (error) {
+				console.log(error);
+				window.Form.enableMessage('requestError', '{Item!Localization.CreateProfileFailedMessage}');
+			}
+			finally {
+				window.Environment.stopFetching();
+			}
+		}
+	</script>
+</body>
+</html>

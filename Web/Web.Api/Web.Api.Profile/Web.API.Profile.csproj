@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<!--Project Definition-->
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<AssemblyName>Purrleo.Web.API.Profile</AssemblyName>
+		<RootNamespace>Purrleo.Web.API.Profile</RootNamespace>
+		<BaseOutputPath>../../../Output/Web.API.Profile</BaseOutputPath>
+	</PropertyGroup>
+	<!--Framework References-->
+	<ItemGroup>
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	</ItemGroup>
+	<!--Package References-->
+	<ItemGroup>
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+	</ItemGroup>
+	<!--Project References-->
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\Core\Core.Web\Core.Web.Api\Core.Web.API.csproj" />
+		<ProjectReference Include="..\..\..\Database\Database.Models\Database.Models.csproj" />
+		<ProjectReference Include="..\..\..\Extensions\Extensions.Enum\Extensions.Enum.csproj" />
+		<ProjectReference Include="..\..\..\Files\Files.Message\Files.Message.csproj" />
+		<ProjectReference Include="..\..\..\Modules\Modules.Authentication\Modules.Authentication.csproj" />
+		<ProjectReference Include="..\..\..\Modules\Modules.Error\Modules.Error.csproj" />
+	</ItemGroup>
+</Project>

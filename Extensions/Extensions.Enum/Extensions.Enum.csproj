@@ -1,0 +1,11 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<!--Project Definition-->
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<AssemblyName>Purrleo.Extensions.Enum</AssemblyName>
+		<RootNamespace>Purrleo.Extensions.Enum</RootNamespace>
+		<BaseOutputPath>../../Output/Extensions.Enum</BaseOutputPath>
+	</PropertyGroup>
+</Project>

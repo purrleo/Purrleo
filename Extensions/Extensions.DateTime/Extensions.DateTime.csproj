@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<!--Project Definition-->
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<AssemblyName>Purrleo.Extensions.DateTime</AssemblyName>
+		<RootNamespace>Purrleo.Extensions.DateTime</RootNamespace>
+		<BaseOutputPath>../../Output/Extensions.DateTime</BaseOutputPath>
+	</PropertyGroup>
+	<!--Project References-->
+	<ItemGroup>
+		<ProjectReference Include="..\Extensions.Enum\Extensions.Enum.csproj" />
+	</ItemGroup>
+</Project>

@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <!--Project Definition-->
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <AssemblyName>Purrleo.Core.App</AssemblyName>
+        <RootNamespace>Purrleo.Core.App</RootNamespace>
+		<BaseOutputPath>../../Output/Core.App</BaseOutputPath>
+    </PropertyGroup>
+	<!--Project References-->
+    <ItemGroup>
+        <ProjectReference Include="..\..\Modules\Modules.Error\Modules.Error.csproj" />
+    </ItemGroup>
+</Project>

@@ -1,0 +1,79 @@
+﻿<div id="view">
+	<link rel="stylesheet" href="{Item!Environment.Domain}/get-resource?file=layout%2Fabout-me.{Item!Environment.ClientType}&type=css&version={Item!Environment.Version}" />
+	<div id="viewContainer" class="viewContainer">
+		<div id="aboutMeHeader" class="fade-in section" style="background-color: var(--background-01-color)">
+			<div class="section-content">
+				<div style="display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center">
+					<img id="portraitImage" src="{Item!Environment.Domain}/get-resource?file=cv_pic_v2&type=jpg&version={Item!Environment.Version}" />
+					<div style="padding: 2rem">
+						<h2 class="element-01-color" style="padding-bottom: 2rem; text-align: center">{Item!Localization.FirstName} {Item!Localization.LastName}</h2>
+						<div style="align-items: start">
+							<div style="padding-right: 5rem">
+								<p class="medium font-size-05 element-01-color">{Item!Localization.DateOfBirthLabel}</p>
+								<p class="regular font-size-05 element-02-color" style="padding-bottom: 2.5rem">{Item!Localization.DateOfBirthData}</p>
+							</div>
+							<div>
+								<p class="medium font-size-05 element-01-color">{Item!Localization.AddressLabel}</p>
+								<p class="regular font-size-05 element-02-color">{Item!Localization.AddressData01}</p>
+								<p class="regular font-size-05 element-02-color">{Item!Localization.AddressData02}</p>
+								<p class="regular font-size-05 element-02-color">{Item!Localization.AddressData03}</p>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div style="align-items: center; display: flex; flex-direction: row; justify-content: center">
+					<a href="mailto:leonard.haghofer@gmail.com">
+						<img class="interactable hoverable" style="display: block; height: 4.2rem; margin-right: 1rem" src="{Item!Environment.Domain}/get-resource?file=ui%2F{Item!Environment.Theme}%2Fmail&type=png&version={Item!Environment.Version}" />
+					</a>
+					<a href="tel:+436641530115">
+						<img class="interactable hoverable" style="display: block; height: 4.2rem " src="{Item!Environment.Domain}/get-resource?file=ui%2F{Item!Environment.Theme}%2Fphone&type=png&version={Item!Environment.Version}" />
+					</a>
+				</div>
+			</div>
+		</div>
+		<div class="section" style="background-color: var(--background-01-color)">
+			<div class="fade-in section-content" style="text-align: center">
+				<p class="font-size-06 element-01-color" style="font-family: var(--font-02-medium)">{Item!Localization.Introduction01}</p>
+			</div>
+		</div>
+		<div class="fade-in-no-threshold section" style="background-color: var(--background-02-color)">
+			<div id="resumeHeader" class="fade-in section-content">
+				<h3 class="element-01-color">{Item!Localization.ResumeLabel}</h3>
+				<a id="resumeDownloadLink" class="button-01" download="Leonard-Haghofer-{Item!Localization.ResumeLabel}.pdf" type="application/pdf"
+				   href="{Item!Environment.Domain}/get-resource?file=cv&type=pdf&require-language=True&version={Item!Environment.Version}">{Item!Localization.DownloadAsPdfLabel}</a>
+			</div>
+		</div>
+		<div class="fade-in-no-threshold section" style="background-color: var(--background-02-color)">
+			<div class="section-content">
+				<div style="padding-bottom: 4rem">
+					<p class="font-size-06 element-01-color" style="font-family: var(--font-02-medium); padding-bottom: 2rem; text-decoration: underline">{Item!Localization.CareerPath_Header}</p>
+					<p class="font-size-04 element-01-color" style="font-family: var(--font-02-medium); padding-bottom: 0.5rem">{Item!Localization.CareerPath_SubHeader_01}</p>
+					<p class="regular font-size-04 element-02-color" style="padding-bottom: 2rem">{Item!Localization.CareerPath_Text_01}</p>
+					<p class="font-size-04 element-01-color" style="font-family: var(--font-02-medium); padding-bottom: 0.5rem">{Item!Localization.CareerPath_SubHeader_02}</p>
+					<p class="regular font-size-04 element-02-color" style="padding-bottom: 2rem">{Item!Localization.CareerPath_Text_02}</p>
+					<p class="font-size-04 element-01-color" style="font-family: var(--font-02-medium); padding-bottom: 0.5rem">{Item!Localization.CareerPath_SubHeader_03}</p>
+					<p class="regular font-size-04 element-02-color" style="padding-bottom: 2rem">{Item!Localization.CareerPath_Text_03_01}</p>
+					<p class="regular font-size-04 element-02-color">{Item!Localization.CareerPath_Text_03_02}</p>
+				</div>
+				<div style="padding-bottom: 4rem">
+					<p class="font-size-06 element-01-color" style="font-family: var(--font-02-medium); padding-bottom: 2rem; text-decoration: underline">{Item!Localization.Skills_Header}</p>
+					<p class="regular font-size-04 element-02-color" style="padding-bottom: 0.5rem">{Item!Localization.Skills_Text_01}</p>
+					<p class="regular font-size-04 element-02-color" style="padding-bottom: 0.5rem">{Item!Localization.Skills_Text_02}</p>
+					<ul class="regular font-size-04 element-02-color" style="padding-bottom: 0.5rem">
+						<li>{Item!Localization.Skills_BulletPoints_01_01}</li>
+						<li>{Item!Localization.Skills_BulletPoints_01_02}</li>
+						<li>{Item!Localization.Skills_BulletPoints_01_03}</li>
+					</ul>
+				</div>
+				<div>
+					<p class="font-size-06 element-01-color" style="font-family: var(--font-02-medium); padding-bottom: 2rem; text-decoration: underline">{Item!Localization.Additional_Information_Header}</p>
+					<p class="regular font-size-04 element-02-color" style="padding-bottom: 0.5rem">{Item!Localization.Additional_Information_Text_01}</p>
+					<p class="regular font-size-04 element-02-color" style="padding-bottom: 0.5rem">{Item!Localization.Additional_Information_Text_02}</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<script id="layout-view-script">
+	document.title = 'Purrleo - {Item!Localization.Title}';
+</script>

@@ -1,0 +1,11 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<!--Project Definition-->
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <AssemblyName>Purrleo.Extensions.TimeSpan</AssemblyName>
+        <RootNamespace>Purrleo.Extensions.TimeSpan</RootNamespace>
+		<BaseOutputPath>../../Output/Extensions.TimeSpan</BaseOutputPath>
+    </PropertyGroup>
+</Project>

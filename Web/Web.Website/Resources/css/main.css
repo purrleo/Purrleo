@@ -1,0 +1,432 @@
+﻿/* ANIMATION */
+.fade-in, .fade-in-no-threshold {
+    opacity: 0;
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+    .fade-in.from-left-01, .fade-in-no-threshold.from-left-01 {
+        transform: translate(-1.5rem, 0);
+    }
+
+    .fade-in.from-left-02, .fade-in-no-threshold.from-left-02 {
+        transform: translate(-3rem, 0);
+    }
+
+    .fade-in.from-left-03, .fade-in-no-threshold.from-left-03 {
+        transform: translate(-4.5rem, 0);
+    }
+
+    .fade-in.from-left-04, .fade-in-no-threshold.from-left-04 {
+        transform: translate(-6rem, 0);
+    }
+
+    .fade-in.from-right-01, .fade-in-no-threshold.from-right-01 {
+        transform: translate(1.5rem, 0);
+    }
+
+    .fade-in.from-right-02, .fade-in-no-threshold.from-right-02 {
+        transform: translate(3rem, 0);
+    }
+
+    .fade-in.from-right-03, .fade-in-no-threshold.from-right-03 {
+        transform: translate(4.5rem, 0);
+    }
+
+    .fade-in.from-right-04, .fade-in-no-threshold.from-right-04 {
+        transform: translate(6rem, 0);
+    }
+
+    .fade-in.from-bottom-01, .fade-in-no-threshold.from-bottom-01 {
+        transform: translate(0, 1.5rem);
+    }
+
+    .fade-in.from-bottom-02, .fade-in-no-threshold.from-bottom-02 {
+        transform: translate(0, 3rem);
+    }
+
+    .fade-in.from-bottom-03, .fade-in-no-threshold.from-bottom-03 {
+        transform: translate(0, 4.5rem);
+    }
+
+    .fade-in.from-bottom-04, .fade-in-no-threshold.from-bottom-04 {
+        transform: translate(0, 6rem);
+    }
+
+    .fade-in.from-top-01, .fade-in-no-threshold.from-top-01 {
+        transform: translate(0, -1.5rem);
+    }
+
+    .fade-in.from-top-02, .fade-in-no-threshold.from-top-02 {
+        transform: translate(0, -3rem);
+    }
+
+    .fade-in.from-top-03, .fade-in-no-threshold.from-top-03 {
+        transform: translate(0, -4.5rem);
+    }
+
+    .fade-in.from-top-04, .fade-in-no-threshold.from-top-04 {
+        transform: translate(0, -6rem);
+    }
+
+    .fade-in.faded-in, .fade-in-no-threshold.faded-in {
+        opacity: 1;
+        transform: translate(0, 0) !important;
+    }
+
+/* COLORS */
+:root {
+    --color-black: #000000;
+    --color-white: #ffffff;
+    --color-pink: #ff99cc;
+    --color-orange: #ffcc99;
+    --black-drop-shadow-01: drop-shadow(0 0 1rem #00000064);
+    --black-drop-shadow-02: drop-shadow(0 0 1rem #00000032);
+    --black-drop-shadow-03: drop-shadow(0 0 1rem #00000024);
+}
+
+.theme-01-background-color {
+    background-color: var(--background-02-color);
+}
+
+.theme-02-background-color {
+    background-color: var(--background-03-color);
+}
+
+.theme-backdrop-color {
+    background-color: var(--theme-backdrop-color);
+}
+
+.element-01-color {
+    color: var(--element-01-color);
+}
+
+.element-02-color {
+    color: var(--element-02-color);
+}
+
+.element-03-color {
+    color: var(--element-03-color);
+}
+
+.accent-01-color {
+    color: var(--accent-01-color);
+}
+
+.accent-02-color {
+    color: var(--accent-02-color);
+}
+
+.black-color {
+    color: var(--color-black);
+}
+
+.white-color {
+    color: var(--color-white);
+}
+
+/* ELEMENTS */
+.hoverable {
+    background-color: #00000000;
+    transition: background-color ease-out 0.2s;
+}
+
+    .hoverable:hover {
+        background-color: var(--shadow-05-color);
+    }
+
+.navigation-expander {
+    background-color: var(--background-01-color);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-x: hidden;
+    pointer-events: none;
+    position: fixed;
+    right: 0;
+    top: 0;
+    transform: translateX(100%);
+    transition: transform 0.4s ease-out;
+    width: 100%;
+    z-index: 1001;
+}
+
+    .navigation-expander.open {
+        pointer-events: all;
+        transform: translateX(0%);
+    }
+
+.navigation-expander-content {
+    margin: 1rem;
+}
+
+.navigation-expander-header {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    height: 5rem;
+    justify-content: flex-end;
+}
+
+html.navigation-expander-no-scroll {
+    overflow-y: hidden;
+}
+
+.picker {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    padding: 0.5rem 1rem;
+    position: relative;
+}
+
+.pickerIcon {
+    height: 2.4rem;
+    vertical-align: middle;
+}
+
+.pickerListLabel {
+    border-bottom: 0.25rem solid #00000000;
+    border-top: 0.25rem solid #00000000;
+    color: var(--element-01-color);
+    cursor: pointer;
+    font-family: var(--font-02-regular);
+    margin-left: 0.5rem;
+    transition: border-bottom-color 0.2s ease;
+}
+
+.pickerList {
+    background: var(--background-01-color);
+    border: 1px solid var(--element-01-color);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-02);
+    display: none;
+    left: 0;
+    list-style: none;
+    margin: 0;
+    position: absolute;
+    top: 0;
+    padding: 0;
+    width: max-content;
+    z-index: 100;
+}
+
+.pickerListItem {
+    border-radius: 1rem;
+    color: var(--element-01-color);
+    cursor: pointer;
+    font-family: var(--font-02-regular);
+    padding: 0.5rem 1rem;
+}
+
+    .pickerListItem:hover {
+        background: var(--background-03-color);
+    }
+
+.picker.open .pickerList {
+    display: block;
+}
+
+.picker.open .pickerListLabel {
+    border-bottom-color: var(--element-01-color);
+}
+
+.pickerValue {
+    display: none;
+}
+
+a.button-01 {
+    background-color: var(--background-01-color);
+    border: 1px solid var(--element-01-color);
+    color: var(--element-01-color);
+    font-family: var(--font-02-regular);
+    font-size: var(--font-size-04);
+    margin: 0 0 0 auto;
+    padding: 1rem;
+    transition: color 0.25s ease-out, background-color 0.25s ease-out;
+}
+
+    a.button-01:hover {
+        background-color: var(--element-01-color);
+        color: var(--background-01-color);
+    }
+
+/* FONTS */
+@font-face {
+    font-family: "JosefinSansBold";
+    src: url("{Item!Resource.Domain}/get-resource?file=josefin-sans-bold&type=ttf&version={Item!Resource.Version}") format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "JosefinSansMedium";
+    src: url("{Item!Resource.Domain}/get-resource?file=josefin-sans-medium&type=ttf&version={Item!Resource.Version}") format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "JosefinSansRegular";
+    src: url("{Item!Resource.Domain}/get-resource?file=josefin-sans-regular&type=ttf&version={Item!Resource.Version}") format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "JosefinSansThin";
+    src: url("{Item!Resource.Domain}/get-resource?file=josefin-sans-thin&type=ttf&version={Item!Resource.Version}") format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "SourceSans3Bold";
+    src: url("{Item!Resource.Domain}/get-resource?file=sourcesans3-bold&type=ttf&version={Item!Resource.Version}") format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "SourceSans3Medium";
+    src: url("{Item!Resource.Domain}/get-resource?file=sourcesans3-medium&type=ttf&version={Item!Resource.Version}") format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "SourceSans3Regular";
+    src: url("{Item!Resource.Domain}/get-resource?file=sourcesans3-regular&type=ttf&version={Item!Resource.Version}") format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "SourceSans3Light";
+    src: url("{Item!Resource.Domain}/get-resource?file=sourcesans3-light&type=ttf&version={Item!Resource.Version}") format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    --font-size-01: 0.5rem;
+    --font-size-02: 1rem;
+    --font-size-03: 1.5rem;
+    --font-size-04: 2rem;
+    --font-size-05: 2.5rem;
+    --font-size-06: 3rem;
+    --font-size-07: 3.5rem;
+    --font-size-08: 4rem;
+    --font-size-09: 4.5rem;
+    --font-size-10: 5rem;
+    --font-size-11: 5.5rem;
+    --font-size-12: 6rem;
+    --font-01-bold: SourceSans3Bold;
+    --font-01-medium: SourceSans3Medium;
+    --font-01-regular: SourceSans3Regular;
+    --font-01-light: SourceSans3Light;
+    --font-02-bold: JosefinSansBold;
+    --font-02-medium: JosefinSansMedium;
+    --font-02-regular: JosefinSansRegular;
+    --font-02-light: JosefinSansLight;
+}
+
+h1 {
+    font-family: var(--font-02-medium);
+    font-size: var(--font-size-12);
+    font-weight: normal;
+    margin: 0;
+}
+
+h2 {
+    font-family: var(--font-02-medium);
+    font-size: var(--font-size-09);
+    font-weight: normal;
+    margin: 0;
+}
+
+h3 {
+    font-family: var(--font-02-medium);
+    font-size: var(--font-size-08);
+    font-weight: normal;
+    margin: 0;
+}
+
+p {
+    font-weight: normal;
+    margin: 0;
+    text-decoration: none;
+}
+
+a {
+    font-weight: normal;
+    margin: 0;
+    text-decoration: none;
+}
+
+    a.link {
+        color: var(--link-color);
+    }
+
+        a.link:visited {
+            color: var(--link-visited-color);
+        }
+
+        a.link:active {
+            color: var(--link-active-color);
+            text-decoration: underline;
+        }
+
+        a.link:hover {
+            color: var(--link-hover-color);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+label {
+    margin: 0;
+    text-decoration: none;
+}
+
+.bold {
+    font-family: var(--font-01-bold);
+}
+
+.medium {
+    font-family: var(--font-01-medium);
+}
+
+.regular {
+    font-family: var(--font-01-regular);
+}
+
+.light {
+    font-family: var(--font-01-light);
+}
+
+.font-size-07 {
+    font-size: var(--font-size-07);
+}
+
+.font-size-06 {
+    font-size: var(--font-size-06);
+}
+
+.font-size-05 {
+    font-size: var(--font-size-05);
+}
+
+.font-size-04 {
+    font-size: var(--font-size-04);
+}
+
+.font-size-03 {
+    font-size: var(--font-size-03);
+}
+
+.font-size-02 {
+    font-size: var(--font-size-02);
+}
+
+.font-size-01 {
+    font-size: var(--font-size-01);
+}

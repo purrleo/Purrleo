@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:widgetcontrols="clr-namespace:Purrleo.Applications.Diary.Controls.Widget"
+             x:Class="Purrleo.Applications.Diary.Pages.Register">
+
+    <Grid>
+
+        <Border>
+
+            <VerticalStackLayout>
+
+                <Label Style="{StaticResource MediumLabel}" Text="Email"/>
+                <widgetcontrols:WidgetEntry Text="{Binding Email}" Keyboard="Email"/>
+                <Label Style="{StaticResource MediumLabel}" Text="Password"/>
+                <widgetcontrols:WidgetEntry Text="{Binding Password}"/>
+                <Label Style="{StaticResource MediumLabel}" Text="Repeat Password"/>
+                <widgetcontrols:WidgetEntry Text="{Binding RepeatPassword}"/>
+
+                <widgetcontrols:WidgetButton Text="Continue"/>
+                <widgetcontrols:WidgetButton Text="Login"/>
+
+            </VerticalStackLayout>
+            
+        </Border>
+        
+    </Grid>
+    
+</ContentPage>

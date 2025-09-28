@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<!--Project Definition-->
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<AssemblyName>Purrleo.Core.Web.Service</AssemblyName>
+		<RootNamespace>Purrleo.Core.Web.Service</RootNamespace>
+		<BaseOutputPath>../../../Output/Core.Web.Service</BaseOutputPath>
+	</PropertyGroup>
+	<!--Framework References-->
+	<ItemGroup>
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	</ItemGroup>
+	<!--Package References-->
+	<ItemGroup>
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="6.4.0" />
+	</ItemGroup>	
+	<!--Project References-->
+	<ItemGroup>
+	  <ProjectReference Include="..\..\..\Files\Files.Message\Files.Message.csproj" />
+	  <ProjectReference Include="..\..\..\Modules\Modules.Authentication\Modules.Authentication.csproj" />
+	  <ProjectReference Include="..\..\..\Modules\Modules.Database\Modules.Database.csproj" />
+	  <ProjectReference Include="..\..\Core.App\Core.App.csproj" />
+	  <ProjectReference Include="..\..\Core.WebApp\Core.WebApp.csproj" />
+	  <ProjectReference Include="..\Core.Web.Api\Core.Web.API.csproj" />
+	</ItemGroup>
+</Project>

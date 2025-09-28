@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<!--Project Definition-->
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<AssemblyName>Purrleo.Web.API.ProfileStorage</AssemblyName>
+		<RootNamespace>Purrleo.Web.API.ProfileStorage</RootNamespace>
+		<BaseOutputPath>../../../Output/Web.API.ProfileStorage</BaseOutputPath>
+	</PropertyGroup>
+	<!--Project References-->
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\Core\Core.Web\Core.Web.Api\Core.Web.API.csproj" />
+		<ProjectReference Include="..\..\..\Extensions\Extensions.Enum\Extensions.Enum.csproj" />
+		<ProjectReference Include="..\..\..\Files\Files.Message\Files.Message.csproj" />
+		<ProjectReference Include="..\Web.Api.Profile\Web.API.Profile.csproj" />
+	</ItemGroup>
+</Project>

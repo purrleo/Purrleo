@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+	<!--Project Definition-->
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <AssemblyName>Purrleo.Web.Service.ProfileStorage</AssemblyName>
+        <RootNamespace>Purrleo.Web.Service.ProfileStorage</RootNamespace>
+        <BaseOutputPath>../../../Output/Web.Service.ProfileStorage</BaseOutputPath>
+		<StartupObject>Purrleo.Web.Service.ProfileStorage.Application</StartupObject>
+		<ApplicationIcon>Config\app_icon.ico</ApplicationIcon>
+		<EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    </PropertyGroup>
+	<!--Embedded Resources-->
+	<ItemGroup>
+		<EmbeddedResource Include="Config\**\*" />
+	</ItemGroup>
+	<!--Package References-->
+    <ItemGroup>
+        <PackageReference Include="Swashbuckle.AspNetCore" Version="6.4.0" />
+    </ItemGroup>
+	<!--Project References-->
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\Core\Core.Web\Core.Web.Api\Core.Web.API.csproj" />
+        <ProjectReference Include="..\..\..\Core\Core.Web\Core.Web.Service\Core.Web.Service.csproj" />
+        <ProjectReference Include="..\..\..\Database\Database.DDL\Database.DDL.csproj" />
+        <ProjectReference Include="..\..\..\Database\Database.Models\Database.Models.csproj" />
+        <ProjectReference Include="..\..\Web.Api\Web.Api.ProfileStorage\Web.API.ProfileStorage.csproj" />
+    </ItemGroup>
+</Project>

@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<!--Project Definition-->
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<AssemblyName>Purrleo.Modules.Database</AssemblyName>
+		<RootNamespace>Purrleo.Modules.Database</RootNamespace>
+		<BaseOutputPath>../../Output/Modules.Database</BaseOutputPath>
+	</PropertyGroup>
+	<!--Package References-->
+	<ItemGroup>
+		<PackageReference Include="MySqlConnector" Version="2.3.7" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+		<PackageReference Include="System.Resources.Extensions" Version="8.0.0" />
+	</ItemGroup>
+	<!--Project References-->
+	<ItemGroup>
+	  <ProjectReference Include="..\..\Database\Database.Models\Database.Models.csproj" />
+	  <ProjectReference Include="..\..\Extensions\Extensions.Enum\Extensions.Enum.csproj" />
+	</ItemGroup>
+</Project>

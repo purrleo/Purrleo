@@ -1,0 +1,132 @@
+﻿:root {
+    --column-width: 75%;
+}
+
+html {
+    margin: 0;
+    overflow-wrap: break-word;
+    user-select: none;
+    width: 100%;
+    word-wrap: break-word;
+}
+
+    html.navigation-expander-no-scroll {
+        overflow-y: hidden;
+    }
+
+body {
+    background-color: var(--background-01-color);
+    margin: 0;
+}
+
+header {
+    background-color: var(--background-01-color);
+    box-shadow: var(--shadow-02);
+    height: 7rem;
+    left: 0;
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    transition: height 0.4s ease-out;
+    width: 100%;
+    z-index: 1000;
+}
+
+    header.hidden {
+        height: 0;
+        pointer-events: none;
+    }
+
+nav {
+    box-sizing: border-box;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 2rem;
+    width: 100%;
+    z-index: 1001;
+}
+
+footer {
+    background-color: var(--background-02-color);
+    position: relative;
+    width: 100%;
+    z-index: 1000;
+}
+
+p {
+    overflow-wrap: anywhere;
+}
+
+.bar {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.interactable {
+    border-bottom: solid;
+    border-bottom-color: #00000000;
+    cursor: pointer;
+    transition: border-bottom-color 0.2s ease;
+}
+
+    .interactable:hover {
+        border-bottom-color: var(--element-01-color);
+    }
+
+    .interactable:active {
+        border-bottom-color: var(--element-01-color);
+    }
+
+#navigationBarLogo {
+    cursor: pointer;
+    height: 5rem;
+}
+
+#navigationBarItems {
+    display: none;
+}
+
+#navigationExpanderTool {
+    display: block;
+    margin-left: auto;
+    padding: 1rem;
+    width: 4rem;
+}
+
+    #navigationExpanderTool:hover {
+        cursor: pointer;
+    }
+
+#viewDocker {
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    box-sizing: border-box;
+    display: flex;
+    min-height: 100vh;
+}
+
+html.navigation-expander-no-scroll {
+    overflow-y: unset;
+}
+
+div.viewContainer {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+div.section {
+    box-sizing: border-box;
+    padding: 5rem 0;
+    width: 100%;
+}
+
+div.section-content {
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 0 2rem;
+    width: 100%;
+}

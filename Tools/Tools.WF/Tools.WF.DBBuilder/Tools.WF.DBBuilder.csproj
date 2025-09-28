@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<!--Project Definition-->
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net8.0-windows</TargetFramework>
+        <Nullable>enable</Nullable>
+        <UseWindowsForms>true</UseWindowsForms>
+        <ImplicitUsings>disable</ImplicitUsings>
+		<ApplicationIcon>Config/app_icon.ico</ApplicationIcon>
+        <AssemblyName>Purrleo.Tools.WF.DBBuilder</AssemblyName>
+        <RootNamespace>Purrleo.Tools.WF.DBBuilder</RootNamespace>
+        <BaseOutputPath>../../../Output/Tools.WF.DBBuilder</BaseOutputPath>
+		<StartupObject>Purrleo.Tools.WF.DBBuilder.Application</StartupObject>
+    </PropertyGroup>
+	<!--Package References-->
+	<ItemGroup>
+		<PackageReference Include="MySqlConnector" Version="2.3.7" />
+	</ItemGroup>
+	<!--Project References-->
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\Core\Core.App\Core.App.csproj" />
+	</ItemGroup>
+	<!--Resources-->
+	<ItemGroup>
+		<EmbeddedResource Include="Config\app_icon.ico" />
+	</ItemGroup>
+</Project>

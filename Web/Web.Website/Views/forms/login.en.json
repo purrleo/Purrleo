@@ -1,0 +1,13 @@
+{
+  "Title": "Purrleo - Login",
+  "Header": "Login",
+  "UsernamePlaceholder": "Email",
+  "PasswordPlaceholder": "Password",
+  "DontHaveAccountText": "Don't have an account?",
+  "CreateProfileLinkLabel": "Create one!",
+  "ResetPasswordLinkLabel": "Can't access your account?",
+  "ContinueLabel": "Continue",
+  "EnterUsernameMessage": "Enter a valid username!",
+  "EnterPasswordMessage": "Enter a valid password!",
+  "LoginFailedMessage": "Login failed!"
+}

@@ -1,0 +1,43 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+	<!--Project Definition-->
+    <PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<EnableDefaultContentItems>false</EnableDefaultContentItems>
+		<AssemblyName>Purrleo.Web.Website</AssemblyName>
+		<RootNamespace>Purrleo.Web.Website</RootNamespace>
+		<BaseOutputPath>../../Output/Web.Website</BaseOutputPath>
+		<StartupObject>Purrleo.Web.Website.Application</StartupObject>
+		<ApplicationIcon>Config/app_icon.ico</ApplicationIcon>
+		<EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    </PropertyGroup>
+	<!--Embedded Resources-->
+	<ItemGroup>
+		<EmbeddedResource Include="Config\**\*" />
+	</ItemGroup>
+	<!--Project References-->
+	<ItemGroup>
+		<ProjectReference Include="..\..\Core\Core.App\Core.App.csproj" />
+		<ProjectReference Include="..\..\Core\Core.WebApp\Core.WebApp.csproj" />
+		<ProjectReference Include="..\..\Core\Core.Web\Core.Web.Api\Core.Web.API.csproj" />
+		<ProjectReference Include="..\..\Database\Database.Models\Database.Models.csproj" />
+		<ProjectReference Include="..\..\Extensions\Extensions.Enum\Extensions.Enum.csproj" />
+		<ProjectReference Include="..\..\Modules\Modules.Authentication\Modules.Authentication.csproj" />
+		<ProjectReference Include="..\Web.Api\Web.API.Access\Web.API.Access.csproj" />
+		<ProjectReference Include="..\Web.Api\Web.Api.ProfileStorage\Web.API.ProfileStorage.csproj" />
+		<ProjectReference Include="..\Web.Api\Web.Api.Profile\Web.API.Profile.csproj" />
+	</ItemGroup>
+	<!--Copy-->
+	<ItemGroup>
+		<Content Include="Views\**\*" Exclude="Views\StateResponses\**\*">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Resources\**\*">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="appsettings.json">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+</Project>

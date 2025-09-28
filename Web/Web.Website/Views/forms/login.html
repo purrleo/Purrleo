@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html lang="{Item!Environment.Language}">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+	<meta name="format-detection" content="telephone=no" />
+	<meta name="apple-mobile-web-app-capable" content="yes" />
+	<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+	<title>{Item!Localization.Title}</title>
+	<script>
+		const userAgent = navigator.userAgent.toLowerCase();
+		if (userAgent.includes("mobile") || userAgent.includes("android") || userAgent.includes("iphone") || userAgent.includes("ipad")) {
+			document.documentElement.style.fontSize = `${window.screen.width / 37.5}px`;
+		}
+		else {
+			document.documentElement.style.fontSize = `10px`;
+		}
+	</script>
+
+	<link id="themeStylesheet" rel="stylesheet" href="{Item!Environment.Domain}/get-resource?file=colors.{Item!Environment.Theme}&type=css&version={Item!Environment.Version}" />
+	<link id="mainStylesheet" rel="stylesheet" href="{Item!Environment.Domain}/get-resource?file=main&type=css&replace-utf8=True&version={Item!Environment.Version}" />
+	<link id="formDocumentStylesheet" rel="stylesheet" href="{Item!Environment.Domain}/get-resource?file=form-document.{Item!Environment.ClientType}&replace-utf8=True&type=css&version={Item!Environment.Version}" />
+	<link id="formsStylesheet" rel="stylesheet" href="{Item!Environment.Domain}/get-resource?file=forms.{Item!Environment.ClientType}&replace-utf8=True&type=css&version={Item!Environment.Version}" />
+</head>
+<body>
+	<div id="viewContainer" style="background-image: url('{Item!Environment.Domain}/get-resource?file=background-fade.{Item!Environment.Theme}&type=svg&version={Item!Environment.Version}')">
+		<div id="prompt" class="form-container">
+			<img id="promptLogo" style="padding-bottom: 1rem" onmousedown="window.Environment.navigate()" src="{Item!Environment.Domain}/get-resource?file=logo%2F{Item!Environment.Theme}%2Fupper&type=png&version={Item!Environment.Version}" />
+			<div id="promptContent" class="fade-in from-right-03">
+				<p class="regular font-size-04 element-01-color" style="padding-bottom: 1rem">{Item!Localization.Header}</p>
+				<div class="form-field" style="margin-bottom: 1rem">
+					<p id="usernameError" class="form-message error"></p>
+					<input id="usernameFormField" placeholder="{Item!Localization.UsernamePlaceholder}" type="email" />
+				</div>
+				<div class="form-field" style="margin-bottom: 1rem">
+					<p id="passwordError" class="form-message error"></p>
+					<input id="passwordFormField" placeholder="{Item!Localization.PasswordPlaceholder}" type="password" />
+				</div>
+				<p id="requestError" class="form-message error" style="margin-bottom: 1rem" />
+				<div style="align-items: center; display: flex; flex-wrap: wrap; margin-bottom: 1rem">
+					<p class="regular font-size-03 element-01-color" style="padding-right: 1rem">{Item!Localization.DontHaveAccountText}</p>
+					<a class="regular font-size-03 link" href="{Item!Environment.Domain}/get-form?form=create-profile&redirect={Item!Environment.RedirectEncoded}&version={Item!Environment.Version}">{Item!Localization.CreateProfileLinkLabel}</a>
+				</div>
+				<a class="regular font-size-03 link" href="{Item!Environment.Domain}/get-form?form=request-reset-profile-password&redirect={Item!Environment.RedirectEncoded}&version={Item!Environment.Version}">{Item!Localization.ResetPasswordLinkLabel}</a>
+				<div style="align-items: center; display: flex; flex-wrap: wrap; justify-content: end; margin-top: 3rem">
+					<button id="submitButton" class="form-button" onmousedown="window.Form.submit()">{Item!Localization.ContinueLabel}</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	<script id="headerScript">
+		window.environmentParams = {
+			actionKey: "{Item!Environment.ActionKey}",
+			actionType: "{Item!Environment.ActionType}",
+			clientType: "{Item!Environment.ClientType}",
+			domain: "{Item!Environment.Domain}",
+			language: "{Item!Environment.Language}",
+			redirect: "{Item!Environment.Redirect}",
+			theme: "{Item!Environment.Theme}",
+			version: "{Item!Environment.Version}"
+		};
+		Object.freeze(window.environmentParams);
+		document.addEventListener('EnvironmentLoaded', () => {
+			window.Environment.initializeFadeInObserver();
+		});
+	</script>
+	<script id="mainScript" src="{Item!Environment.Domain}/get-resource?file=main&type=js&version={Item!Environment.Version}"></script>
+	<script id="formGenericScript" src="{Item!Environment.Domain}/get-resource?file=forms&type=js&version={Item!Environment.Version}"></script>
+	<script id="formSpecificScript">
+		window.submitForm = async function () {
+			if (!window.Environment.startFetching()) {
+				return;
+			}
+			let inputValid = true;
+			const username = document.getElementById('usernameFormField').value;
+			const password = document.getElementById('passwordFormField').value;
+			if (username === "") {
+				window.Form.enableMessage('usernameError', '{Item!Localization.EnterUsernameMessage}');
+				inputValid = false;
+			}
+			if (password === "") {
+				window.Form.enableMessage('passwordError', '{Item!Localization.EnterPasswordMessage}');
+				inputValid = false;
+			}
+			if (!inputValid) {
+				window.Environment.stopFetching();
+				return;
+			}
+			try {
+				let data = {
+					USE: username,
+					PWD: password
+				};
+				let response = await fetch(`${window.Environment.Domain}/create-web-session`, {
+					method: 'PUT',
+					headers: {
+						'Content-Type': 'application/json'
+					},
+					body: JSON.stringify(data)
+				});
+				if (response.ok) {
+					let result = await response.json();
+					if (result.STATE === "OK") {
+						window.Environment.navigate(null, true);
+					}
+					else {
+						window.Form.enableMessage('requestError', '{Item!Localization.LoginFailedMessage}');
+					}
+				}
+				else {
+					window.Form.enableMessage('requestError', '{Item!Localization.LoginFailedMessage}');
+				}
+			}
+			catch (error) {
+				console.log(error);
+				window.Form.enableMessage('requestError', '{Item!Localization.LoginFailedMessage}');
+			}
+			finally {
+				window.Environment.stopFetching();
+			}
+		}
+	</script>
+</body>
+</html>

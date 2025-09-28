@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Style x:Key="WidgetBorder" TargetType="Border">
+        
+    </Style>
+    
+    <!--Normal-->
+    <Style x:Key="WidgetEntryNormal" TargetType="Entry">
+        
+    </Style>
+
+    <Style x:Key="WidgetEditorNormal" TargetType="Editor">
+        <Setter Property="HeightRequest" Value="50"/>
+    </Style>
+
+    <Style x:Key="WidgetImageButtonNormal" TargetType="ImageButton">
+        <Setter Property="HeightRequest" Value="40"/>
+    </Style>
+
+    <Style x:Key="WidgetTimePickerNormal" TargetType="TimePicker">
+
+    </Style>
+
+    <Style x:Key="WidgetDatePickerNormal" TargetType="DatePicker">
+
+    </Style>
+    
+    <Style x:Key="WidgetPickerNormal" TargetType="Picker">
+
+    </Style>
+    
+    <Style x:Key="WidgetCheckBoxNormal" TargetType="CheckBox">
+
+    </Style>
+
+    <!--Focused-->
+    <Style x:Key="WidgetEntryFocused" TargetType="Entry" BasedOn="{StaticResource WidgetEntryNormal}">
+
+    </Style>
+
+    <Style x:Key="WidgetEditorFocused" TargetType="Editor" BasedOn="{StaticResource WidgetEditorNormal}">
+        <Setter Property="HeightRequest" Value="250"/>
+    </Style>
+
+    <Style x:Key="WidgetImageButtonFocused" TargetType="ImageButton" BasedOn="{StaticResource WidgetImageButtonNormal}">
+
+    </Style>
+
+    <Style x:Key="WidgetTimePickerFocused" TargetType="TimePicker" BasedOn="{StaticResource WidgetTimePickerNormal}">
+
+    </Style>
+
+    <Style x:Key="WidgetDatePickerFocused" TargetType="DatePicker" BasedOn="{StaticResource WidgetDatePickerNormal}">
+
+    </Style>
+
+    <Style x:Key="WidgetPickerFocused" TargetType="Picker" BasedOn="{StaticResource WidgetPickerNormal}">
+
+    </Style>
+
+    <Style x:Key="WidgetCheckBoxFocused" TargetType="CheckBox" BasedOn="{StaticResource WidgetCheckBoxNormal}">
+
+    </Style>
+
+    <!--Disabled-->
+    <Style x:Key="WidgetEntryDisabled" TargetType="Entry" BasedOn="{StaticResource WidgetEntryNormal}">
+
+    </Style>
+
+    <Style x:Key="WidgetEditorDisabled" TargetType="Editor" BasedOn="{StaticResource WidgetEditorNormal}">
+
+    </Style>
+
+    <Style x:Key="WidgetImageButtonDisabled" TargetType="ImageButton" BasedOn="{StaticResource WidgetImageButtonNormal}">
+
+    </Style>
+
+    <Style x:Key="WidgetTimePickerDisabled" TargetType="TimePicker" BasedOn="{StaticResource WidgetTimePickerNormal}">
+
+    </Style>
+
+    <Style x:Key="WidgetDatePickerDisabled" TargetType="DatePicker" BasedOn="{StaticResource WidgetDatePickerNormal}">
+
+    </Style>
+
+    <Style x:Key="WidgetPickerDisabled" TargetType="Picker" BasedOn="{StaticResource WidgetPickerNormal}">
+
+    </Style>
+
+    <Style x:Key="WidgetCheckBoxDisabled" TargetType="CheckBox" BasedOn="{StaticResource WidgetCheckBoxNormal}">
+
+    </Style>
+
+</ResourceDictionary>

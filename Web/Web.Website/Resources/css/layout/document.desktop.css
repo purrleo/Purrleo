@@ -1,0 +1,60 @@
+﻿h1.document-label {
+    color: var(--element-01-color);
+    font-size: var(--font-size-08);
+    margin: 2rem 0;
+}
+
+h2.document-label {
+    color: var(--element-01-color);
+    font-size: var(--font-size-06);
+    margin: 3rem 0 1rem;
+}
+
+h3.document-label {
+    color: var(--element-01-color);
+    font-size: var(--font-size-05);
+    margin: 3rem 0 1rem;
+}
+
+a.document-label {
+    color: var(--element-01-color);
+    font-family: var(--font-02-regular);
+    font-size: var(--font-size-04);
+    margin: 1rem 0;
+    text-decoration: underline;
+}
+
+p.document-label {
+    color: var(--element-02-color);
+    font-family: var(--font-01-regular);
+    font-size: var(--font-size-04);
+    margin: 1rem 0;
+}
+
+ul.document-label {
+    color: var(--element-02-color);
+    font-family: var(--font-01-regular);
+    font-size: var(--font-size-04);
+    margin: 1rem 0;
+}
+
+    ul.document-label li {
+        color: var(--element-02-color);
+        font-family: var(--font-01-regular);
+        font-size: var(--font-size-04);
+        margin: 1rem 0;
+    }
+
+ol.document-label {
+    color: var(--element-02-color);
+    font-family: var(--font-01-regular);
+    font-size: var(--font-size-04);
+    margin: 1rem 0;
+}
+
+    ol.document-label li {
+        color: var(--element-02-color);
+        font-family: var(--font-01-regular);
+        font-size: var(--font-size-04);
+        margin: 1rem 0;
+    }

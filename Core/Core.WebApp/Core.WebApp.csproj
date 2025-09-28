@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<!--Project Definition-->
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<AssemblyName>Purrleo.Core.WebApp</AssemblyName>
+		<RootNamespace>Purrleo.Core.WebApp</RootNamespace>
+		<BaseOutputPath>../../Output/Core.WebApp</BaseOutputPath>
+	</PropertyGroup>
+	<ItemGroup>
+	  <None Remove="Views\StateResponses\Fallback.html" />
+	  <None Remove="Views\StateResponses\NotFound.html" />
+	  <None Remove="Views\StateResponses\Test.html" />
+	</ItemGroup>
+	<!--Framework References-->
+	<ItemGroup>
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	</ItemGroup>
+	<!--Project References-->
+	<ItemGroup>
+		<ProjectReference Include="..\..\Files\Files.Message\Files.Message.csproj" />
+		<ProjectReference Include="..\..\Modules\Modules.Serialization\Modules.Serialization.Json\Modules.Serialization.Json.csproj" />
+		<ProjectReference Include="..\Core.App\Core.App.csproj" />
+		<ProjectReference Include="..\Core.Web\Core.Web.Api\Core.Web.API.csproj" />
+	</ItemGroup>
+	<!--Resources-->
+	<ItemGroup>
+		<Content Include="Views\**\*.html">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+</Project>

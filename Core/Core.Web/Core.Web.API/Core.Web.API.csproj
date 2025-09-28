@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <!--Project Definition-->
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <AssemblyName>Purrleo.Core.Web.API</AssemblyName>
+        <RootNamespace>Purrleo.Core.Web.API</RootNamespace>
+		<BaseOutputPath>../../../Output/Core.Web.API</BaseOutputPath>
+    </PropertyGroup>
+	<!--Framework References-->
+    <ItemGroup>
+	    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    </ItemGroup>
+	<!--Project References-->
+    <ItemGroup>
+      <ProjectReference Include="..\..\..\Extensions\Extensions.Enum\Extensions.Enum.csproj" />
+      <ProjectReference Include="..\..\..\Extensions\Extensions.JObject\Extensions.JObject.csproj" />
+      <ProjectReference Include="..\..\..\Files\Files.Message\Files.Message.csproj" />
+      <ProjectReference Include="..\..\..\Modules\Modules.Authentication\Modules.Authentication.csproj" />
+    </ItemGroup>
+</Project>

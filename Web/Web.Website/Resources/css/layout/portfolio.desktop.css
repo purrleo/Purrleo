@@ -1,0 +1,128 @@
+﻿#portfolioHeader {
+    align-items: center;
+    background-color: var(--color-pink);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    min-height: 36rem;
+    padding-top: 10rem;
+    width: 100%;
+}
+
+#headerIconContainer {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin: 0 auto;
+}
+
+img.header-icon {
+    border-radius: 1rem;
+    filter: var(--black-drop-shadow-02);
+    height: 10rem;
+    margin: 1.5rem;
+    transition: transform ease-out 0.5s;
+}
+
+    img.header-icon:hover {
+        cursor: pointer;
+        transform: scale(1.025);
+    }
+
+div.display-description {
+    width: 100%;
+}
+
+.display-gallery {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    padding-top: 4rem;
+    width: 100%;
+}
+
+div.display-image-container {
+    aspect-ratio: 9 / 16;
+    border-radius: 0.8rem;
+    box-shadow: var(--shadow-02);
+    box-sizing: border-box;
+    margin: 1rem;
+    overflow: hidden;
+    width: 30rem;
+}
+
+    div.display-image-container.horizontal {
+        aspect-ratio: 16 / 9;
+        width: 50rem;
+    }
+
+.display-description-policies {
+    width: 100%;
+}
+
+.product-link {
+    cursor: pointer;
+    display: block;
+    filter: var(--drop-shadow-02);
+    margin: 2rem 0;
+    max-width: 240px;
+    transition: filter ease-out 0.25s;
+    width: 18rem;
+}
+
+    .product-link:hover {
+        filter: var(--accent-01-drop-shadow-01);
+    }
+
+.policy-link {
+    border-bottom: solid;
+    border-bottom-color: #00000000;
+    border-width: 1px;
+    color: var(--element-03-color);
+    cursor: pointer;
+    font-family: var(--font-01-regular);
+    font-size: var(--font-size-04);
+    margin: 1rem 0;
+    transition: border-bottom-color 0.2s ease;
+}
+
+    .policy-link:hover {
+        border-bottom-color: var(--element-03-color);
+    }
+
+div.display-image {
+    background-position: center;
+    background-size: cover;
+    height: 100%;
+    transition: transform ease-out 2s;
+    width: 100%;
+}
+
+    div.display-image:hover {
+        transform: scale(1.03);
+    }
+
+@media (max-width: 800px) {
+
+    div.display-image-container {
+        height: unset;
+        margin: 1rem auto;
+        max-width: 400px;
+        width: 100%;
+    }
+
+        div.display-image-container.horizontal {
+            height: unset;
+            max-width: unset;
+            width: 100%;
+        }
+
+    .display-description-policies {
+        text-align: center;
+    }
+
+    .product-link {
+        margin: 2rem auto;
+    }
+}

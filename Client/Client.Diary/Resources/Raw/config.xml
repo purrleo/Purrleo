@@ -1,0 +1,30 @@
+﻿<Config>
+	<Storage>
+		<DdlQueries>
+			<DdlQuery>queries/InitializeStorage.sql</DdlQuery>
+		</DdlQueries>
+		<RuntimeQueries>
+			<Query key="DeleteActivity">queries/delete/DeleteActivity.sql</Query>
+			<Query key="DeleteDayTemplate">queries/delete/DeleteDayTemplate.sql</Query>
+			<Query key="DeleteImage">queries/delete/DeleteImage.sql</Query>
+			<Query key="DeleteTask">queries/delete/DeleteTask.sql</Query>
+			<Query key="DeleteText">queries/delete/DeleteText.sql</Query>
+			<Query key="InsertActivity">queries/insert/InsertActivity.sql</Query>
+			<Query key="InsertDayTemplate">queries/insert/InsertDayTemplate.sql</Query>
+			<Query key="InsertImage">queries/insert/InsertImage.sql</Query>
+			<Query key="InsertTask">queries/insert/InsertTask.sql</Query>
+			<Query key="InsertText">queries/insert/InsertText.sql</Query>
+			<Query key="SelectActivities">queries/select/SelectActivities.sql</Query>
+			<Query key="GetDayEntry">queries/select/SelectDayEntry.sql</Query>
+			<Query key="SelectDayTemplates">queries/select/SelectDayTemplates.sql</Query>
+			<Query key="SelectImages">queries/select/SelectImages.sql</Query>
+			<Query key="SelectTasks">queries/select/SelectTasks.sql</Query>
+			<Query key="SelectTexts">queries/select/SelectTexts.sql</Query>
+			<Query key="UpdateActivity">queries/update/UpdateActivity.sql</Query>
+			<Query key="UpdateDayTemplate">queries/update/UpdateDayTemplate.sql</Query>
+			<Query key="UpdateTask">queries/update/UpdateTask.sql</Query>
+			<Query key="UpdateText">queries/update/UpdateText.sql</Query>
+			
+		</RuntimeQueries>
+	</Storage>
+</Config>

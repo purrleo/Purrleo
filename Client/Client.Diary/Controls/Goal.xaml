@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:widgetcontrols="clr-namespace:Purrleo.Applications.Diary.Controls.Widget"
+             x:Class="Purrleo.Applications.Diary.Controls.Goal">
+    <Border Style="{StaticResource WidgetBorder}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Label Style="{StaticResource MediumLabel}" VerticalOptions="Center" Grid.Column="0" Text="{Binding Name}"/>
+                <widgetcontrols:WidgetImageButton Grid.Column="1" Source="delete.png" Clicked="QueryDelete" Padding="5"/>
+            </Grid>
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid ColumnDefinitions="*,*,*">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Label Style="{StaticResource SmallLabel}" Grid.Column="0" Grid.Row="0" HorizontalOptions="Start" Text="{Binding Begin}"/>
+                    <Label Style="{StaticResource SmallLabel}" Grid.Column="1" Grid.Row="0" HorizontalOptions="Center" Text="{Binding Completion}"/>
+                    <Label Style="{StaticResource SmallLabel}" Grid.Column="2" Grid.Row="0" HorizontalOptions="End" Text="{Binding End}"/>
+                    <ProgressBar Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="3" Progress="{Binding Progress}"/>
+                </Grid>
+                <widgetcontrols:WidgetCheckBox Grid.Column="1" IsChecked="{Binding Checked}" IsEnabled="{Binding Running}" IsVisible="{Binding Running}"/>
+                <Image Source="failed.png" Grid.Column="1" IsEnabled="{Binding Failed}" IsVisible="{Binding Failed}" HeightRequest="30" Margin="5"/>
+                <Image Source="completed.png" Grid.Column="1" IsEnabled="{Binding Completed}" IsVisible="{Binding Completed}" HeightRequest="30" Margin="5"/>
+            </Grid>
+            <Grid Grid.Row="2" IsEnabled="{Binding EnterQuantity}" IsVisible="{Binding EnterQuantity}">
+                <widgetcontrols:WidgetEntry HorizontalOptions="Fill" Text="{Binding CheckedQuantity}" Keyboard="Numeric"/>
+            </Grid>
+        </Grid>
+    </Border>
+</ContentView>

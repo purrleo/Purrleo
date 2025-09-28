@@ -1,0 +1,21 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+
+    <Style x:Key="LogTextBox" TargetType="TextBox">
+
+    </Style>
+
+    <Style x:Key="SettingsTextBox" TargetType="TextBox">
+
+    </Style>
+
+    <Style x:Key="ButtonOptionSelected" TargetType="Button">
+
+    </Style>
+
+    <Style x:Key="ButtonOptionDefault" TargetType="Button">
+
+    </Style>
+   
+</ResourceDictionary>

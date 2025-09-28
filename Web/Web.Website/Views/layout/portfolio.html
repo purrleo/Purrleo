@@ -1,0 +1,99 @@
+﻿<div id="view">
+	<link rel="stylesheet" href="{Item!Environment.Domain}/get-resource?file=layout%2Fportfolio.{Item!Environment.ClientType}&type=css&version={Item!Environment.Version}" />
+	<div id="viewContainer" class="viewContainer">
+		<div id="portfolioHeader" class="section">
+			<div class="section-content" style="align-items: center; display: flex; flex-direction: row; flex-wrap: wrap">
+				<h1 class="fade-in from-top-01 black-color" style="margin: 0 auto">{Item!Localization.PortfolioHeader}</h1>
+				<div id="headerIconContainer" class="fade-in from-top-02">
+					<img class="header-icon" onmousedown="window.Environment.scrollToElement('neonGilderSection')"
+						 src="{Item!Environment.Domain}/get-resource?file=icons%2Fneon-glider&type=jpg&version={Item!Environment.Version}" />
+					<img class="header-icon" onmousedown="window.Environment.scrollToElement('tamerlaneSection')"
+						 src="{Item!Environment.Domain}/get-resource?file=icons%2Ftamerlane&type=jpg&version={Item!Environment.Version}" />
+					<img class="header-icon" onmousedown="window.Environment.scrollToElement('catParkourSection')"
+						 src="{Item!Environment.Domain}/get-resource?file=icons%2Fcat-parkour&type=jpg&version={Item!Environment.Version}" />
+				</div>
+			</div>
+		</div>
+		<div id="neonGilderSection" class="section">
+			<div class="section-content">
+				<div class="fade-in from-bottom-03 display-description">
+					<h3 class="element-01-color" style="margin-bottom: 1rem">Neon Glider</h3>
+					<p class="regular font-size-04 element-02-color" style="margin-bottom: 1rem">{Item!Localization.NeonGliderDescription}</p>
+					<img class="product-link" onmousedown="window.Environment.newTab('https://play.google.com/store/apps/details?id=com.NeonGlider.com.unity.template.mobile2D')"
+						 src="{Item!Environment.Domain}/get-resource?file=ui%2Fget-on-google-play.{Item!Environment.Language}&type=png&version={Item!Environment.Version}" />
+					<div class="display-description-policies">
+						<a class="policy-link" style="margin-bottom: 0.5rem" onmousedown="window.Layout.navigateLayoutView('neon-glider-terms-and-conditions')">{Item!Localization.TermsAndConditionsLabel}</a>
+						<br />
+						<a class="policy-link" onmousedown="window.Layout.navigateLayoutView('neon-glider-privacy-policy')">{Item!Localization.PrivacyPolicyLabel}</a>
+					</div>
+				</div>
+				<div class="fade-in from-bottom-04 display-gallery">
+					<div class=" display-image-container">
+						<div class="display-image" style="background-image: url('{Item!Environment.Domain}/get-resource?file=neon-glider-01&type=jpg&version={Item!Environment.Version}')"></div>
+					</div>
+					<div class="display-image-container">
+						<div class="display-image" style="background-image: url('{Item!Environment.Domain}/get-resource?file=neon-glider-02&type=jpg&version={Item!Environment.Version}')"></div>
+					</div>
+					<div class="display-image-container">
+						<div class="display-image" style="background-image: url('{Item!Environment.Domain}/get-resource?file=neon-glider-03&type=jpg&version={Item!Environment.Version}')"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="tamerlaneSection" class="section">
+			<div class="section-content">
+				<div class="fade-in from-bottom-03 display-description">
+					<h3 class="element-01-color" style="margin-bottom: 1rem">Tamerlane</h3>
+					<p class="regular font-size-04 element-02-color">{Item!Localization.TamerlaneDescription}</p>
+					<div style="width:100%">
+						<img class="product-link" onmousedown="window.Environment.newTab('https://store.steampowered.com/app/2267220/TAMERLANE/')"
+							 src="{Item!Environment.Domain}/get-resource?file=ui%2Fget-on-steam&type=png&version={Item!Environment.Version}" />
+					</div>
+				</div>
+				<div class="display-gallery">
+					<div class="fade-in from-bottom-02 display-image-container horizontal">
+						<div class="display-image" style="background-image: url('{Item!Environment.Domain}/get-resource?file=tamerlane-01&type=jpg&version={Item!Environment.Version}')"></div>
+					</div>
+					<div class="fade-in from-bottom-04 display-image-container horizontal">
+						<div class="display-image" style="background-image: url('{Item!Environment.Domain}/get-resource?file=tamerlane-02&type=jpg&version={Item!Environment.Version}')"></div>
+					</div>
+					<div class="fade-in from-bottom-02 display-image-container horizontal">
+						<div class="display-image" style="background-image: url('{Item!Environment.Domain}/get-resource?file=tamerlane-03&type=jpg&version={Item!Environment.Version}')"></div>
+					</div>
+					<div class="fade-in from-bottom-04 display-image-container horizontal">
+						<div class="display-image" style="background-image: url('{Item!Environment.Domain}/get-resource?file=tamerlane-04&type=jpg&version={Item!Environment.Version}')"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="catParkourSection" class="section">
+			<div class="section-content">
+				<div class="fade-in from-bottom-03 display-description">
+					<h3 class="element-01-color" style="margin-bottom: 1rem">Cat Parkour</h3>
+					<p class="regular font-size-04 element-02-color" style="margin-bottom: 1rem">{Item!Localization.CatParkourDescription}</p>
+					<img class="product-link" onmousedown="window.Environment.newTab('https://play.google.com/store/apps/details?id=com.Purrleo.com.unity.template.mobile2D')"
+						 src="{Item!Environment.Domain}/get-resource?file=ui%2Fget-on-google-play.{Item!Environment.Language}&type=png&version={Item!Environment.Version}" />
+					<div class="display-description-policies">
+						<a class="policy-link" onmousedown="window.Layout.navigateLayoutView('cat-parkour-terms-and-conditions')">{Item!Localization.TermsAndConditionsLabel}</a>
+						<br />
+						<a class="policy-link" onmousedown="window.Layout.navigateLayoutView('cat-parkour-privacy-policy')">{Item!Localization.PrivacyPolicyLabel}</a>
+					</div>
+				</div>
+				<div class="fade-in from-bottom-04 display-gallery">
+					<div class="display-image-container">
+						<div class="display-image" style="background-image: url('{Item!Environment.Domain}/get-resource?file=cat-parkour-01&type=jpg&version={Item!Environment.Version}')"></div>
+					</div>
+					<div class="display-image-container">
+						<div class="display-image" style="background-image: url('{Item!Environment.Domain}/get-resource?file=cat-parkour-02&type=jpg&version={Item!Environment.Version}')"></div>
+					</div>
+					<div class="display-image-container">
+						<div class="display-image" style="background-image: url('{Item!Environment.Domain}/get-resource?file=cat-parkour-03&type=jpg&version={Item!Environment.Version}')"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<script id="layout-view-script">
+	document.title = 'Purrleo - {Item!Localization.Title}';
+</script>

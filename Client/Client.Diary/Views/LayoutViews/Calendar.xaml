@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:LayoutView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                  xmlns:views="clr-namespace:Purrleo.Applications.Diary.Views"
+                  x:Class="Purrleo.Applications.Diary.Views.Layout.Calendar">
+    <Grid Style="{StaticResource CalendarView}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid Style="{StaticResource CalendarMonthBar}" Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <ImageButton Style="{StaticResource CalendarMonthBarButton}" Grid.Column="0" Source="last.png" Clicked="DisplayLastMonth"/>
+            <Label Style="{StaticResource LargeLabel}" Grid.Column="1" HorizontalOptions="Fill" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" Text="{Binding Month}"/>
+            <ImageButton Style="{StaticResource CalendarMonthBarButton}" Grid.Column="2" Source="next.png" Clicked="DisplayNextMonth"/>
+        </Grid>
+        <Grid x:Name="CalendarDayGrid" Style="{StaticResource CalendarDayGrid}" Grid.Row="1"/>
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout>
+                <Button Text="OPEN" Clicked="OpenDayEntry"/>
+                <ContentView x:Name="TaskPreview"/>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</views:LayoutView>

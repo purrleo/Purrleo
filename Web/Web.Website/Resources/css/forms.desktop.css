@@ -1,0 +1,100 @@
+﻿.form-field input {
+    background-color: #00000000;
+    border: none;
+    border-bottom: solid 1px var(--element-03-color);
+    box-sizing: border-box;
+    color: var(--element-01-color);
+    display: block;
+    font-family: var(--font-01-regular);
+    font-size: var(--font-size-03);
+    outline: none;
+    padding: 0.75rem 0.5rem;
+    width: 100%;
+}
+
+    .form-field input:-webkit-autofill {
+        background-color: #00000000 !important;
+        -webkit-box-shadow: 0 0 0px 1000px #00000000 inset !important;
+        -webkit-text-fill-color: var(--element-01-color) !important;
+        transition: background-color 5000s ease-in-out 0s; /* Prevents quick flash */
+    }
+
+    .form-field input:focus {
+        background-color: var(--shadow-05-color);
+        border-bottom: solid 1px var(--element-01-color);
+    }
+
+    .form-field input.error {
+        border-bottom: solid 1px var(--error-01-color);
+    }
+
+.form-field label {
+    color: var(--element-01-color);
+    font-family: var(--font-01-medium);
+    font-size: var(--font-size-03);
+}
+
+.form-field input[type=date] {
+    color-scheme: var(--color-scheme);
+}
+
+.form-message {
+    color: var(--element-01-color);
+    display: none;
+    font-family: var(--font-01-regular);
+    font-size: var(--font-size-03);
+}
+
+    .form-message.active {
+        display: block;
+    }
+
+    .form-message.error {
+        color: var(--error-01-color);
+    }
+
+button.form-button {
+    background-color: var(--element-01-color);
+    border: none;
+    color: var(--background-01-color);
+    font-family: var(--font-02-regular);
+    font-size: var(--font-size-03);
+    outline: none;
+    padding: 1rem 1.5rem;
+    transition: transform ease-out 0.1s, background-color ease-out 0.1s;
+}
+
+    button.form-button:hover {
+        background-color: var(--element-02-color);
+        cursor: pointer;
+    }
+
+    button.form-button:active {
+        transform: scale(1.05,1);
+    }
+
+.form-container.submitting button.form-button {
+    background-color: var(--element-03-color);
+    cursor: unset;
+    pointer-events: none;
+}
+
+.picker.form-picker {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--element-03-color);
+}
+    .picker.form-picker:hover {
+        border-bottom: 1px solid var(--element-01-color);
+    }
+
+    .picker.form-picker .pickerListLabel {
+        border-bottom: none;
+        border-top: none;
+        color: var(--element-03-color);
+    }
+
+    .picker.form-picker.picked .pickerListLabel {
+        border-bottom: none;
+        border-top: none;
+        color: var(--element-01-color);
+    }

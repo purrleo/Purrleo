@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<views:LayoutView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                  xmlns:views="clr-namespace:Purrleo.Applications.Diary.Views"
+                  xmlns:widgetcontrols="clr-namespace:Purrleo.Applications.Diary.Controls.Widget"
+                  x:Class="Purrleo.Applications.Diary.Views.Layout.DayTemplate">
+    <Grid Style="{StaticResource DayTemplateView}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <widgetcontrols:WidgetEntry Grid.Row="0" Text="{Binding Name}"/>
+        <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*,*,*,*">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Label Style="{StaticResource SmallLabel}" Grid.Column="0" Grid.Row="0" HorizontalOptions="Center" Text="Mon"/>
+            <Label Style="{StaticResource SmallLabel}" Grid.Column="1" Grid.Row="0" HorizontalOptions="Center" Text="Tue"/>
+            <Label Style="{StaticResource SmallLabel}" Grid.Column="2" Grid.Row="0" HorizontalOptions="Center" Text="Wed"/>
+            <Label Style="{StaticResource SmallLabel}" Grid.Column="3" Grid.Row="0" HorizontalOptions="Center" Text="Thu"/>
+            <Label Style="{StaticResource SmallLabel}" Grid.Column="4" Grid.Row="0" HorizontalOptions="Center" Text="Fri"/>
+            <Label Style="{StaticResource SmallLabel}" Grid.Column="5" Grid.Row="0" HorizontalOptions="Center" Text="Sat"/>
+            <Label Style="{StaticResource SmallLabel}" Grid.Column="6" Grid.Row="0" HorizontalOptions="Center" Text="Sun"/>
+            <widgetcontrols:WidgetCheckBox Grid.Column="0" Grid.Row="1" HorizontalOptions="Center" IsChecked="{Binding Monday}"/>
+            <widgetcontrols:WidgetCheckBox Grid.Column="1" Grid.Row="1" HorizontalOptions="Center" IsChecked="{Binding Tuesday}"/>
+            <widgetcontrols:WidgetCheckBox Grid.Column="2" Grid.Row="1" HorizontalOptions="Center" IsChecked="{Binding Wednesday}"/>
+            <widgetcontrols:WidgetCheckBox Grid.Column="3" Grid.Row="1" HorizontalOptions="Center" IsChecked="{Binding Thursday}"/>
+            <widgetcontrols:WidgetCheckBox Grid.Column="4" Grid.Row="1" HorizontalOptions="Center" IsChecked="{Binding Friday}"/>
+            <widgetcontrols:WidgetCheckBox Grid.Column="5" Grid.Row="1" HorizontalOptions="Center" IsChecked="{Binding Saturday}"/>
+            <widgetcontrols:WidgetCheckBox Grid.Column="6" Grid.Row="1" HorizontalOptions="Center" IsChecked="{Binding Sunday}"/>
+        </Grid>
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout>
+                <ContentView x:Name="DayContent"/>
+                <Button x:Name="AddButton" Style="{StaticResource DayAddButton}" Text="Add" Clicked="Insert"/>
+            </VerticalStackLayout>
+        </ScrollView>
+        <Grid Style="{StaticResource DayNavBar}" Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <ImageButton Style="{StaticResource DayNavButton}" Grid.Column="0" Grid.Row="0" Source="activity.png" Clicked="DisplayActivities"/>
+            <ImageButton Style="{StaticResource DayNavButton}" Grid.Column="1" Grid.Row="0" Source="task.png" Clicked="DisplayTasks"/>
+        </Grid>
+    </Grid>
+</views:LayoutView>

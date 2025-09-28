@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<!--Project Definition-->
+    <PropertyGroup>
+		<OutputType>WinExe</OutputType>
+        <TargetFramework>net8.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<UseWindowsForms>true</UseWindowsForms>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<ApplicationIcon>Config/app_icon.ico</ApplicationIcon>
+		<AssemblyName>Purrleo.Tools.WF.FileExplorer</AssemblyName>       
+        <RootNamespace>Purrleo.Tools.WF.FileExplorer</RootNamespace>
+		<BaseOutputPath>../../../Output/Tools.WF.FileExplorer</BaseOutputPath>
+		<StartupObject>Purrleo.Tools.WF.FileExplorer.Application</StartupObject>
+    </PropertyGroup>
+	<!--Package References-->
+	<ItemGroup>
+		<PackageReference Include="mysqlconnector" Version="2.3.7" />
+	</ItemGroup>
+	<!--Project References-->
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\Core\Core.App\Core.App.csproj" />
+		<ProjectReference Include="..\..\..\Files\Files.Compressed\Files.Compressed.csproj" />
+		<ProjectReference Include="..\..\..\Files\Files.Message\Files.Message.csproj" />
+	</ItemGroup>
+</Project>

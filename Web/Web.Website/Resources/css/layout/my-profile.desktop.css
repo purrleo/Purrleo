@@ -1,0 +1,39 @@
+﻿#viewDocker .form-field {
+    width: 30rem;
+    margin-bottom: 1.5rem;
+    margin-right: 1rem;
+}
+
+.form-field-container {
+    align-items: start;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap
+}
+
+.logout-button {
+    cursor: pointer;
+    filter: var(--drop-shadow-02);
+    height: 4rem;
+}
+
+.reset-button {
+    cursor: pointer;
+    height: 3rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity ease-out 0.1s;
+}
+    .reset-button.active {
+        opacity: 1;
+        pointer-events: unset;
+    }
+
+@media (max-width: 800px) {
+    #viewDocker .form-field-container {
+        width: 100%;
+    }
+    #viewDocker .form-field {
+        width: 100%;
+    }
+}
